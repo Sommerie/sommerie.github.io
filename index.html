@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="sommerie">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 1080 1080&quot;%3E%3Crect width=&quot;1080&quot; height=&quot;1080&quot; rx=&quot;250&quot; fill=&quot;%235e1a28&quot;/%3E%3Cg transform=&quot;translate%28-45 15%29&quot;%3E%3Cg transform=&quot;translate%28540 540%29 scale%281.2%29 translate%28-520 -510%29&quot;%3E%3Cpath d=&quot;M410 715 C 440 740, 490 759, 560 754 C 700 744, 705 620, 625 560 C 595 538, 575 520, 562 500 C 480 445, 405 390, 438 325 C 465 272, 545 280, 562 342 C 578 280, 660 272, 686 325 C 712 380, 690 420, 662 448 C 700 440, 745 400, 770 352&quot; fill=&quot;none&quot; stroke=&quot;%23f5ebe0&quot; stroke-width=&quot;31&quot; stroke-linecap=&quot;round&quot; stroke-dasharray=&quot;0 50&quot;/%3E%3Ccircle cx=&quot;410&quot; cy=&quot;715&quot; r=&quot;34&quot; fill=&quot;%23f5ebe0&quot;/%3E%3Cpath d=&quot;M0 -70 C 8 -70 11 -60 11 -50 L 11 -16 L 72 16 L 72 30 L 11 13 L 11 44 L 29 58 L 29 69 L 0 61 L -29 69 L -29 58 L -11 44 L -11 13 L -72 30 L -72 16 L -11 -16 L -11 -50 C -11 -60 -8 -70 0 -70 Z&quot; fill=&quot;%23f0a58f&quot; transform=&quot;translate%28815 292%29 rotate%2840%29 scale%281.3%29&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <title>sommerie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -428,6 +428,39 @@ textarea{padding:10px 12px;min-height:96px;resize:vertical}
 .toast{position:absolute;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90%;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.toast,.bar i{transition:none}}
+
+#ml{position:absolute;inset:0}
+.map.ml #msvg,.map.ml #mnote{display:none!important}
+.map.ml{background:var(--land)}
+.mlc{display:flex;align-items:center;gap:6px;cursor:pointer}
+.mlc b{min-width:28px;height:28px;border-radius:14px;background:var(--coral);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;padding:0 7px;box-shadow:0 0 0 2.5px var(--bg),0 2px 8px rgba(45,12,20,.3)}
+.mlc span{font-size:13px;font-weight:800;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg);white-space:nowrap}
+.map.mlz .mlc{display:none}
+.mlp{display:none;align-items:center;gap:6px;cursor:pointer}
+.map.mlz .mlp{display:flex}
+.mlp i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--coral);border:4px solid var(--bg);box-shadow:0 1px 5px rgba(45,12,20,.35)}
+.mlp.gm i{background:#d99a00}
+.mlp.mine i{background:var(--blue)}
+.mlp span{display:none;font-size:12.5px;font-weight:800;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.map.mll .mlp span,.mlp.sel span,.mlp.draft span{display:block}
+.mlp.off{display:none!important}
+.mlp.sel{z-index:5}
+.mlp.sel i{width:28px;height:28px;background:var(--ink);border-color:var(--bg)}
+.mlp.draft{display:flex}
+.mlp.draft i{background:var(--blue)}
+.maplibregl-ctrl-attrib{font-size:10px}
+.maplibregl-ctrl-bottom-right{bottom:0}
+.pl.hasimg{grid-template-columns:58px minmax(0,1fr) auto}
+.pl.hasimg .plimg{grid-row:1/3;width:58px;height:58px;border-radius:10px;object-fit:cover;background:var(--panel)}
+.pl.hasimg .rt{grid-column:3}
+.pl .tg{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wimg{width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin-top:12px;background:var(--panel);display:block}
+.wx{font-size:15px;line-height:1.5;margin:12px 0 0}
+.wload{color:var(--muted)}
+.wload::after{content:'';display:inline-block;width:12px;height:12px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:wspin .8s linear infinite;vertical-align:-2px}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.cl .xtra{display:none}
+.cl.q .xtra{display:inline-flex}
 label.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center} .mph{display:grid;place-items:center;width:100%;height:100%;background:var(--blue-soft);color:var(--blue);font-size:30px} .empty{text-align:center;padding:22px 16px} .empty p{margin:6px 0 0}
 </style>
 </head>
@@ -918,23 +951,34 @@ const initials=u=>String(u||'?').split(/\s+/).filter(w=>/^\p{L}/u.test(w)).map(w
 const months=(best,now)=>`<div class="months" aria-label="Najlepšie mesiace">${best.map((v,i)=>`<i class="m${v}${i===now?' now':''}" title="${MN[i]}">${'JFMAMJJASOND'[i]}</i>`).join('')}</div><div class="legend"><span><i class="m3"></i>ideálne</span><span><i class="m2"></i>dobré</span><span><i class="m1"></i>mimo sezóny</span>${now!=null?'<span><i style="box-shadow:0 0 0 2px var(--coral)"></i>tvoj termín</span>':''}</div>`;
 const sec=(t,b)=>`<h3 class="sec" style="font-size:18px;margin-top:24px">${t}</h3>${b}`;
 const alertB=(t,b,cls)=>`<div class="alert${cls?' '+cls:''}"><b>${t}</b>${b}</div>`;
-function docOf(d){return d.doc==='pas'?['Cestovný pas + ETA',1]:d.doc==='opx'?['Občiansky preukaz',0,'krajina mimo EÚ, na hranici kontrola']:['Občiansky preukaz',0]}
-function tzOf(d){return d.tz===0?'Rovnaký ako na Slovensku':(d.tz>0?'+':'−')+Math.abs(d.tz)+' h oproti Slovensku'}
-function facts(cc){const d=C[cc],doc=docOf(d);return `<div class="facts">
+function docOf(d){return d.doc==='pas2'?['Cestovný pas',1,'víza a podmienky vstupu si over na mzv.sk']:d.doc==='pas'?['Cestovný pas + ETA',1]:d.doc==='opx'?['Občiansky preukaz',0,'krajina mimo EÚ, na hranici kontrola']:['Občiansky preukaz',0]}
+function tzOf(d){return d.tz===0?'Rovnaký ako na Slovensku':(d.tz>0?'+':'−')+String(Math.abs(d.tz)).replace('.',',')+' h oproti Slovensku'}
+const EUM=new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO'.split(' '));
+const EURO=new Set('AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES ME XK AD MC SM VA'.split(' '));
+const CURM=Object.fromEntries('US:USD CA:CAD MX:MXN BR:BRL AR:ARS CL:CLP CO:COP PE:PEN UY:UYU BO:BOB PY:PYG EC:USD PA:USD CR:CRC GT:GTQ HN:HNL NI:NIO SV:USD DO:DOP CU:CUP JM:JMD BS:BSD PR:USD TT:TTD BB:BBD GB:GBP CH:CHF NO:NOK SE:SEK DK:DKK IS:ISK PL:PLN CZ:CZK HU:HUF RO:RON RS:RSD BA:BAM MK:MKD AL:ALL MD:MDL UA:UAH TR:TRY GE:GEL AM:AMD AZ:AZN GI:GBP JP:JPY CN:CNY KR:KRW TW:TWD HK:HKD MO:MOP SG:SGD MY:MYR TH:THB VN:VND ID:IDR PH:PHP KH:KHR LA:LAK MM:MMK IN:INR LK:LKR NP:NPR BD:BDT PK:PKR MV:MVR MN:MNT KZ:KZT UZ:UZS KG:KGS AE:AED QA:QAR SA:SAR OM:OMR BH:BHD KW:KWD JO:JOD IL:ILS LB:LBP BN:BND EG:EGP MA:MAD TN:TND DZ:DZD ZA:ZAR KE:KES TZ:TZS UG:UGX ET:ETB NG:NGN GH:GHS SN:XOF CI:XOF CM:XAF NA:NAD BW:BWP ZM:ZMW MZ:MZN MG:MGA MU:MUR SC:SCR CV:CVE RW:RWF AU:AUD NZ:NZD FJ:FJD PF:XPF NC:XPF'.split(' ').map(x=>x.split(':')));
+const CG=cc=>C[cc]&&C[cc].cur?C[cc]:null;
+function curName(code){try{const n=new Intl.DisplayNames(['sk'],{type:'currency'}).of(code);return n&&n!==code?cap1(n):code}catch(e){return code}}
+function tzH(tz,date){try{const f=z=>{const v=new Intl.DateTimeFormat('en-US',{timeZone:z,timeZoneName:'shortOffset'}).formatToParts(date||new Date()).find(x=>x.type==='timeZoneName').value;const m=v.match(/GMT([+-])(\d+)(?::(\d+))?/);return m?(m[1]==='-'?-1:1)*(+m[2]+(m[3]?m[3]/60:0)):0};return f(tz)-f('Europe/Bratislava')}catch(e){return null}}
+const CXC={};
+const EMN={US:[['911','polícia, záchranka, hasiči']],CA:[['911','polícia, záchranka, hasiči']],MX:[['911','polícia, záchranka, hasiči']],AR:[['911','polícia']],BR:[['190','polícia'],['192','záchranka']],JP:[['110','polícia'],['119','záchranka a hasiči']],CN:[['110','polícia'],['120','záchranka']],KR:[['112','polícia'],['119','záchranka a hasiči']],TW:[['110','polícia'],['119','záchranka']],TH:[['191','polícia'],['1669','záchranka'],['1155','turistická polícia']],VN:[['113','polícia'],['115','záchranka']],PH:[['911','polícia, záchranka']],MY:[['999','polícia, záchranka']],SG:[['999','polícia'],['995','záchranka']],HK:[['999','polícia, záchranka']],IN:[['112','polícia, záchranka']],ID:[['112','polícia, záchranka']],AU:[['000','polícia, záchranka, hasiči']],NZ:[['111','polícia, záchranka, hasiči']],AE:[['999','polícia'],['998','záchranka']],IL:[['100','polícia'],['101','záchranka']],EG:[['122','polícia'],['123','záchranka']],ZA:[['10111','polícia'],['10177','záchranka']],TR:[['112','polícia, záchranka']]};
+function CX(cc,tz){const k=cc+'|'+(tz||'');if(CXC[k])return CXC[k];const eu=EUM.has(cc),code=EURO.has(cc)?'EUR':CURM[cc];
+ const d={doc:eu?'op':'pas2',cur:code==='EUR'?'Euro (EUR)':code?`${curName(code)} (${code})`:'Miestna mena',roam:eu?1:0,hea:eu?EP:'Európsky preukaz poistenca tu neplatí. Maj cestovné poistenie s liečebnými nákladmi.'};
+ const h=tz?tzH(tz):(cc==='SK'?0:null);if(h!=null)d.tz=h;return CXC[k]=d}
+function facts(cc,tz){const d=CG(cc)||CX(cc,tz),doc=docOf(d);return `<div class="facts">
 <div class="fact${doc[1]?' warn':''}"><b>Doklad</b><span>${doc[0]}</span>${doc[2]?`<small>${doc[2]}</small>`:''}</div>
 <div class="fact"><b>Mena</b><span>${esc(d.cur)}</span></div>
-<div class="fact"><b>Čas</b><span>${tzOf(d)}</span>${d.tzN?`<small>${esc(d.tzN)}</small>`:''}</div>
-<div class="fact"><b>Jazyk</b><span>${esc(d.lang)}</span></div>
-<div class="fact"><b>Zásuvky</b><span>${esc(d.plug)}</span></div>
+${d.tz!=null?`<div class="fact"><b>Čas</b><span>${tzOf(d)}</span>${d.tzN?`<small>${esc(d.tzN)}</small>`:''}</div>`:''}
+${d.lang?`<div class="fact"><b>Jazyk</b><span>${esc(d.lang)}</span></div>`:''}
+${d.plug?`<div class="fact"><b>Zásuvky</b><span>${esc(d.plug)}</span></div>`:''}
 <div class="fact${d.roam?'':' warn'}"><b>Mobilné dáta</b><span>${d.roam?'Roaming ako doma':'Mimo roamingu EÚ'}</span></div>
 <div class="fact wide"><b>Zdravotná starostlivosť</b><span>${esc(d.hea)}</span></div></div>`}
-const chipsFor=cc=>{const d=C[cc];return[docOf(d)[0],d.cur.split(' (')[0].split(',')[0],d.tz===0?'Rovnaký čas':tzOf(d).replace(' oproti Slovensku',''),d.roam?'Roaming ako doma':'Mimo roamingu EÚ']};
-const cityPlaces=id=>PLACES.filter(p=>p.city===id);
-const cityName=p=>p.city&&CITIES[p.city]?CITIES[p.city].n:'Európa';
+const chipsFor=(cc,tz)=>{const d=CG(cc)||CX(cc,tz);return[docOf(d)[0],d.cur.split(' (')[0].split(',')[0],d.tz==null?'':d.tz===0?'Rovnaký čas':tzOf(d).replace(' oproti Slovensku',''),d.roam?'Roaming ako doma':'Mimo roamingu EÚ'].filter(Boolean)};
+const cityPlaces=id=>PLACES.filter(p=>p.city===id||(p.cs&&p.cs.has(id)));
+const cityName=p=>{const c=p.city&&(CITIES[p.city]||GEO[p.city]);return c?c.n:'Európa'};
 const gemTag=p=>p.g?'<span class="gem">mimo davov</span>':'';
-function placeBtns(arr){return `<div class="plist">${arr.map(p=>`<button class="pl" data-open-p="${p.id}"><b>${esc(p.n)}${gemTag(p)}</b><span class="rt">${mine.some(m=>m.pid===p.id)?'<span class="star">★</span> '+mine.filter(m=>m.pid===p.id).slice(-1)[0].s:''}</span><span class="tg">${TYPES[p.t]} · ${esc(p.price.split(' · ')[0])}</span></button>`).join('')}</div>`}
+function placeBtns(arr){return `<div class="plist">${arr.map(p=>`<button class="pl${p.wimg?' hasimg':''}" data-open-p="${p.id}">${p.wimg?`<img class="plimg" src="${esc(p.wimg)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<b>${esc(p.n)}${gemTag(p)}</b><span class="rt">${mine.some(m=>m.pid===p.id)?'<span class="star">★</span> '+mine.filter(m=>m.pid===p.id).slice(-1)[0].s:''}</span><span class="tg">${TYPES[p.t]}${p.price?' · '+esc(p.price.split(' · ')[0]):p.d?' · '+esc(p.d):''}</span></button>`).join('')}</div>`}
 function transportHTML(id){const t=CITIES[id].tr;if(!t)return'';return `<div class="tipbox" style="margin-top:0"><b>Čo sa najviac oplatí</b>${esc(t.best)}</div>${t.prices.length?`<table class="ptab"><tbody>${t.prices.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`:''}${t.note?`<p class="note">${esc(t.note)}</p>`:''}`}
-function eventsOf(id,year){const c=CITIES[id];const ev=(c.ev||[]).map(e=>({m:e[0],d:e[1],n:e[2],t:e[3]}));if(id==='rim'||id==='flr'){const e=easter(year);ev.push({m:e.getMonth()+1,d:e.getDate(),n:id==='rim'?'Veľká noc':'Scoppio del Carro',t:id==='rim'?'Omša pápeža na Námestí sv. Petra a obrovské davy. Na Veľkonočný pondelok sú Vatikánske múzeá zatvorené.':'Na Veľkonočnú nedeľu „výbuch voza“ s ohňostrojom pred katedrálou.'})}return ev.sort((a,b)=>a.m-b.m||a.d-b.d)}
+function eventsOf(id,year){const c=CITIES[id];if(!c)return[];const ev=(c.ev||[]).map(e=>({m:e[0],d:e[1],n:e[2],t:e[3]}));if(id==='rim'||id==='flr'){const e=easter(year);ev.push({m:e.getMonth()+1,d:e.getDate(),n:id==='rim'?'Veľká noc':'Scoppio del Carro',t:id==='rim'?'Omša pápeža na Námestí sv. Petra a obrovské davy. Na Veľkonočný pondelok sú Vatikánske múzeá zatvorené.':'Na Veľkonočnú nedeľu „výbuch voza“ s ohňostrojom pred katedrálou.'})}return ev.sort((a,b)=>a.m-b.m||a.d-b.d)}
 function eventsHTML(ids,dates){const y=dates?dates[0].getFullYear():new Date().getFullYear();const rows=[];ids.forEach(id=>eventsOf(id,y).forEach(e=>rows.push({...e,city:CITIES[id].n})));rows.sort((a,b)=>a.m-b.m||a.d-b.d);
  return `<div class="evs">${rows.map(e=>{const hit=dates&&dates.some(d=>d.getMonth()+1===e.m&&(!e.d||d.getDate()===e.d));return `<div class="ev${hit?' hitv':''}"><span class="dt">${e.d?`${e.d}. ${e.m}.`:cap1(MN[e.m-1])}</span><div><b>${esc(e.n)}${ids.length>1?` · ${esc(e.city)}`:''}</b><p>${esc(e.t)}</p>${hit?`<span class="tagd">${e.d?'počas tvojej cesty':'v mesiaci tvojej cesty'}</span>`:''}</div></div>`}).join('')}</div><p class="note">Termíny podujatí sa môžu z roka na rok meniť – over si ich pred cestou.</p>`}
 
@@ -959,10 +1003,152 @@ function geoBox(lo0,lo1,la0,la1){const pts=[];for(let lo=lo0;lo<=lo1;lo+=1){pts.
 const BASE=geoBox(-11,33,35,62),BASEP=geoBox(-6,29,36,60);
 PLACES.forEach(p=>p.xy=proj(p.ll[1],p.ll[0]));
 Object.values(CITIES).forEach(c=>c.xy=proj(c.ll[1],c.ll[0]));
-store.get('myplaces',[]).forEach(u=>{if(!u||!u.xy||PL[u.id])return;const p={...u,r:0,c:0,price:'Pridané tebou',rev:[],u:1};PLACES.push(p);PL[p.id]=p});
+store.get('myplaces',[]).forEach(u=>{if(u&&!u.xy&&u.ll)u.xy=proj(u.ll[1],u.ll[0]);if(!u||!u.xy||PL[u.id])return;const p={...u,r:0,c:0,price:'Pridané tebou',rev:[],u:1};PLACES.push(p);PL[p.id]=p});
 const mapEl=$('#map'),svg=$('#msvg'),cg=$('#cg'),mk=$('#mk'),tib=$('#tib');
 const NS='http://www.w3.org/2000/svg';
 const NAME2C={};EU.forEach(e=>e.en.forEach(x=>NAME2C[x]=e.c));
+const WORLDN=`afghanistan|AF
+angola|AO
+united arab emirates|AE
+argentina|AR
+armenia|AM
+australia|AU
+azerbaijan|AZ
+burundi|BI
+benin|BJ
+burkina faso|BF
+bangladesh|BD
+bahamas;the bahamas|BS
+belize|BZ
+bermuda|BM
+bolivia|BO
+brazil|BR
+brunei;brunei darussalam|BN
+bhutan|BT
+botswana|BW
+central african rep.;central african republic|CF
+canada|CA
+chile|CL
+china|CN
+côte d'ivoire;cote d'ivoire;ivory coast|CI
+cameroon|CM
+dem. rep. congo;democratic republic of the congo|CD
+congo;republic of the congo|CG
+colombia|CO
+costa rica|CR
+cuba|CU
+djibouti|DJ
+dominican rep.;dominican republic|DO
+algeria|DZ
+ecuador|EC
+egypt|EG
+eritrea|ER
+ethiopia|ET
+fiji|FJ
+falkland is.;falkland islands|FK
+gabon|GA
+georgia|GE
+ghana|GH
+guinea|GN
+gambia;the gambia|GM
+guinea-bissau|GW
+eq. guinea;equatorial guinea|GQ
+greenland|GL
+guatemala|GT
+guyana|GY
+honduras|HN
+haiti|HT
+indonesia|ID
+india|IN
+iran|IR
+iraq|IQ
+israel|IL
+jamaica|JM
+jordan|JO
+japan|JP
+kazakhstan|KZ
+kenya|KE
+kyrgyzstan|KG
+cambodia|KH
+korea;south korea;republic of korea|KR
+kuwait|KW
+lao pdr;laos|LA
+lebanon|LB
+liberia|LR
+libya|LY
+sri lanka|LK
+lesotho|LS
+morocco|MA
+madagascar|MG
+mexico|MX
+mali|ML
+myanmar|MM
+mongolia|MN
+mozambique|MZ
+mauritania|MR
+malawi|MW
+malaysia|MY
+namibia|NA
+new caledonia|NC
+niger|NE
+nigeria|NG
+nicaragua|NI
+nepal|NP
+new zealand|NZ
+oman|OM
+pakistan|PK
+panama|PA
+peru|PE
+philippines|PH
+papua new guinea|PG
+puerto rico|PR
+dem. rep. korea;north korea|KP
+paraguay|PY
+palestine;west bank|PS
+qatar|QA
+rwanda|RW
+w. sahara;western sahara|EH
+saudi arabia|SA
+sudan|SD
+s. sudan;south sudan|SS
+senegal|SN
+solomon is.;solomon islands|SB
+sierra leone|SL
+el salvador|SV
+somalia;somaliland|SO
+suriname|SR
+swaziland;eswatini|SZ
+syria|SY
+chad|TD
+togo|TG
+thailand|TH
+tajikistan|TJ
+turkmenistan|TM
+east timor;timor-leste|TL
+trinidad and tobago|TT
+tunisia|TN
+taiwan|TW
+tanzania;united republic of tanzania|TZ
+uganda|UG
+uruguay|UY
+united states;united states of america|US
+uzbekistan|UZ
+venezuela|VE
+vietnam;viet nam|VN
+vanuatu|VU
+yemen|YE
+south africa|ZA
+zambia|ZM
+zimbabwe|ZW
+singapore|SG
+bahrain|BH
+cape verde;cabo verde|CV
+mauritius|MU
+maldives|MV
+seychelles|SC
+comoros|KM`;WORLDN.split('\n').forEach(l=>{const[n,c]=l.split('|');n.split(';').forEach(x=>NAME2C[x]=c)});
+const WCODES=[...new Set([...EU.map(e=>e.c),...WORLDN.split('\n').map(l=>l.split('|')[1])])];
+const WORLDF=[];
 const paths={},mpaths={},cbox={};
 let feats=null,vb={x:0,y:0,w:1,h:1},vbInit=false,anim=0;
 const markers=[],cityMk=[];
@@ -976,6 +1162,7 @@ function prep(json){
   const g=f.geometry;if(!g)continue;
   let polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:null;if(!polys)continue;
   if(enc){const eo=g.type==='Polygon'?[g.encodeOffsets]:g.encodeOffsets;polys=polys.map((poly,i)=>poly.map((ring,j)=>typeof ring==='string'?dec(ring,eo[i][j]):ring))}
+  const nm0=((f.properties&&f.properties.name)||'').toLowerCase();if(nm0!=='antarctica'&&!/antarctic/.test(nm0))WORLDF.push({type:'Feature',properties:{code:NAME2C[nm0]||''},geometry:{type:'MultiPolygon',coordinates:polys}});
   const inR=polys.some(poly=>poly.some(ring=>ring.some(p=>p[0]>-32&&p[0]<75&&p[1]>25&&p[1]<83)));if(!inR)continue;
   let d='';const core=[],all=[];
   for(const poly of polys)for(const ring of poly){let s='';ring.forEach((p,i)=>{const q=proj(p[0],p[1]);all.push(q);if(p[0]>-25&&p[0]<45&&p[1]>33&&p[1]<72)core.push(q);s+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)});d+=s+'Z'}
@@ -997,8 +1184,8 @@ function drawCountries(){
  const mini=miniSvg.querySelector('g');
  if(feats&&feats.length>5){
   const fa=document.createDocumentFragment(),fb=document.createDocumentFragment();
-  feats.forEach(f=>{mkPath(f,fa,paths);mkPath(f,fb,mpaths);if(f.code){const b=cbox[f.code];cbox[f.code]=b?{x0:Math.min(b.x0,f.fb.x0),y0:Math.min(b.y0,f.fb.y0),x1:Math.max(b.x1,f.fb.x1),y1:Math.max(b.y1,f.fb.y1)}:f.fb}});
-  cg.appendChild(fa);mini.appendChild(fb);
+  feats.forEach(f=>{mkPath(f,fa,paths);if(f.code){const b=cbox[f.code];cbox[f.code]=b?{x0:Math.min(b.x0,f.fb.x0),y0:Math.min(b.y0,f.fb.y0),x1:Math.max(b.x1,f.fb.x1),y1:Math.max(b.y1,f.fb.y1)}:f.fb}});
+  cg.appendChild(fa);if(WORLDF.length)buildWorldMini(mini);
  }else{
   $('#mnote').classList.add('on');
   EU.forEach(e=>{const[x,y]=proj(e.ll[1],e.ll[0]);
@@ -1006,7 +1193,7 @@ function drawCountries(){
    const m=document.createElementNS(NS,'circle');m.setAttribute('cx',x);m.setAttribute('cy',y);m.setAttribute('r',6);m.setAttribute('class','c eu');m.dataset.c=e.c;(mpaths[e.c]=mpaths[e.c]||[]).push(m);mini.appendChild(m);
    cbox[e.c]={x0:x-25,y0:y-25,x1:x+25,y1:y+25}});
  }
- refreshVisited();applySel();setVB();
+ refreshVisited();applySel();setVB();if(ML)mlOverlays();
 }
 function buildMarkers(){
  const tpts=[[41.935,12.467],[41.927,12.466],[41.92,12.466],[41.915,12.468],[41.912,12.469],[41.909,12.471],[41.9055,12.4735],[41.9035,12.4725],[41.9022,12.469],[41.9016,12.4663],[41.9008,12.4645],[41.8985,12.4628],[41.8955,12.4652],[41.8925,12.47],[41.891,12.474],[41.8905,12.4775],[41.8892,12.4788],[41.8855,12.4772],[41.8815,12.4752],[41.8797,12.4745],[41.874,12.4695],[41.869,12.471],[41.864,12.476]];
@@ -1016,9 +1203,9 @@ function buildMarkers(){
  for(const id of ids){const c=CITIES[id],n=cityPlaces(id).length;const g=document.createElementNS(NS,'g');g.setAttribute('class','cm');g.dataset.city=id;g.innerHTML=`<circle class="hit" r="22"/><circle r="12.5"/><text class="n" dy="4.5">${n}</text><text class="lb" x="19" dy="5">${esc(c.n)}</text>`;g._x=c.xy[0];g._y=c.xy[1];mk.appendChild(g);markers.push(g);cityMk.push(g)}
 }
 function mkPin(p,extra){const g=document.createElementNS(NS,'g');g.setAttribute('class','pp'+(p.g?' gm':'')+(extra?' '+extra:''));g.dataset.p=p.id;g.innerHTML=`<circle class="hit" r="22"/><circle class="o" r="11"/><circle class="i" r="4.5"/><text class="lb" x="17" dy="5">${esc(p.n)}</text>`;g._x=p.xy[0];g._y=p.xy[1];mk.appendChild(g);markers.push(g);return g}
-function removeDraft(){if(draftG){draftG.remove();const i=markers.indexOf(draftG);if(i>=0)markers.splice(i,1);draftG=null}}
-function updCityCounts(){cityMk.forEach(g=>{g.querySelector('.n').textContent=cityPlaces(g.dataset.city).length})}
-function nearestCity(xy){let best=null,bd=1e9;for(const[id,c]of Object.entries(CITIES)){const d=Math.hypot(c.xy[0]-xy[0],c.xy[1]-xy[1]);if(d<bd){bd=d;best=id}}return bd<8?best:null}
+function removeDraft(){if(mlDraftMk){mlDraftMk.remove();mlDraftMk=null}if(draftG){draftG.remove();const i=markers.indexOf(draftG);if(i>=0)markers.splice(i,1);draftG=null}}
+function updCityCounts(){cityMk.forEach(g=>{g.querySelector('.n').textContent=cityPlaces(g.dataset.city).length});mlCity.forEach((el,id)=>{el.querySelector('b').textContent=cityPlaces(id).length||'•'})}
+function nearestCity(xy){let best=null,bd=1e9;for(const[id,c]of [...Object.entries(CITIES),...Object.entries(GEO)]){if(!c.xy)continue;const d=Math.hypot(c.xy[0]-xy[0],c.xy[1]-xy[1]);if(d<bd){bd=d;best=id}}return bd<8?best:null}
 function setAdd(on){addMode=on;$('#addBan').classList.toggle('on',on);mapEl.classList.toggle('adding',on);$('#addPlace').setAttribute('aria-pressed',on)}
 function rect(){return mapEl.getBoundingClientRect()}
 function fit(b,a){let w=b.x1-b.x0,h=b.y1-b.y0;const cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2;if(w/h>a)h=w/a;else w=h*a;return{x:cx-w/2,y:cy-h/2,w,h}}
@@ -1075,39 +1262,182 @@ function tap(x,y){
  else select(null);
 }
 const zc=f=>{const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2,w=vb.w*f,h=vb.h*f;animTo({x:cx-w/2,y:cy-h/2,w,h})};
-$('#addPlace').onclick=()=>{if(addMode){setAdd(false);return}select(null);setAdd(true);const r=rect();if(vb.w/r.width>0.05)toast('Priblíž si mapu na mesto a ťukni, kde je nové miesto')};
-$('#zin').onclick=()=>zc(0.5);$('#zout').onclick=()=>zc(2);
-$('#zeu').onclick=()=>{const r=rect();animTo(fit(r.width/r.height<0.9?BASEP:BASE,r.width/r.height))};
+$('#addPlace').onclick=()=>{if(addMode){setAdd(false);return}select(null);setAdd(true);if(ML){if(ML.getZoom()<11)toast('Priblíž si mapu na mesto a ťukni, kde je nové miesto');return}const r=rect();if(vb.w/r.width>0.05)toast('Priblíž si mapu na mesto a ťukni, kde je nové miesto')};
+$('#zin').onclick=()=>{if(ML){ML.zoomIn();return}zc(0.5)};$('#zout').onclick=()=>{if(ML){ML.zoomOut();return}zc(2)};
+$('#zeu').onclick=()=>{if(ML){ML.fitBounds([[-11,35],[33,62]],{padding:mlPad(),duration:RM?0:900});return}const r=rect();animTo(fit(r.width/r.height<0.9?BASEP:BASE,r.width/r.height))};
 
+/* ================= WORLD + REAL MAP + WIKIPEDIA ================= */
+const regionName=cc=>{if(!cc)return'';if(EUC[cc])return EUC[cc].n;try{return new Intl.DisplayNames([(settings&&settings.lang)||'sk'],{type:'region'}).of(cc)||cc}catch(e){return cc}};
+const cName=regionName;
+let WLIST=null;const wlist=()=>WLIST||(WLIST=WCODES.map(c=>({c,n:cName(c)})).sort((a,b)=>a.n.localeCompare(b.n,'sk')));
+let GEO=store.get('geo',{});if(!GEO||typeof GEO!=='object'||Array.isArray(GEO))GEO={};
+Object.values(GEO).forEach(g=>{g.xy=proj(g.ll[1],g.ll[0])});
+const GEOTMP={};
+function saveGeo(){const o={};for(const[k,v]of Object.entries(GEO))o[k]={n:v.n,cc:v.cc,ll:v.ll,adm:v.adm||'',pop:v.pop||0,tz:v.tz||''};store.set('geo',o)}
+function regGeo(id){if(CITIES[id]||GEO[id]||!GEOTMP[id])return;GEO[id]={...GEOTMP[id]};GEO[id].xy=proj(GEO[id].ll[1],GEO[id].ll[0]);saveGeo();mlCityMarker(id)}
+const cityObj=id=>CITIES[id]||GEO[id]||null;
+function buildWorldMini(g){
+ const P=(lo,la)=>[lo,-la*1.2];
+ for(const f of WORLDF){let d='';for(const poly of f.geometry.coordinates)for(const ring of poly){ring.forEach((p,i)=>{const q=P(p[0],p[1]);d+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)});d+='Z'}
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);const cc=f.properties.code;p.setAttribute('class','c'+(cc?' eu':''));if(cc){p.dataset.c=cc;(mpaths[cc]=mpaths[cc]||[]).push(p)}g.appendChild(p)}
+ miniSvg.setAttribute('viewBox','-170 -102 360 172');miniSvg.setAttribute('preserveAspectRatio','xMidYMid meet');miniSvg.setAttribute('aria-label','Mapa navštívených krajín sveta');
+}
+/* --- Wikipedia --- */
+const WIKI_DAYS=21,wikiSt={};
+const LANGW=()=>{const l=(settings&&settings.lang)||'sk';return['sk','cs','en','de','fr','es','it','pl','hu','uk'].includes(l)?l:'en'};
+const wkey=id=>'wiki:'+id+':'+LANGW();
+function wikiStatus(id){const k=wkey(id);if(wikiSt[k])return wikiSt[k];const c=store.get(k,null);return c&&c.items?'done':''}
+async function wikiApi(lang,params){
+ const u=`https://${lang}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',...params}).toString();
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+ try{const r=await fetch(u,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(to)}
+}
+async function wikiNear(lang,lat,lon){
+ const base={generator:'geosearch',ggscoord:`${lat}|${lon}`,ggsradius:'10000',ggslimit:'150',prop:'coordinates|pageimages|description|pageviews|pageprops',piprop:'thumbnail',pithumbsize:'480',pilimit:'max',colimit:'max',pvipdays:'30',ppprop:'wikibase_item'};
+ const pages={};let cont={},n=0;
+ do{const j=await wikiApi(lang,{...base,...cont});
+  ((j.query&&j.query.pages)||[]).forEach(p=>{const o=pages[p.pageid]||(pages[p.pageid]={});for(const k in p){if(k==='pageviews')o.pageviews=Object.assign(o.pageviews||{},p.pageviews||{});else if(o[k]===undefined)o[k]=p[k]}});
+  cont=j.continue||null;n++}while(cont&&n<6);
+ return Object.values(pages).filter(p=>p.coordinates&&p.coordinates[0]&&!p.missing).map(p=>{const pv=p.pageviews?Object.values(p.pageviews).reduce((s,x)=>s+(+x||0),0):0;return{id:'w'+lang+p.pageid,lang,pid:p.pageid,n:p.title,d:p.description||'',img:p.thumbnail?p.thumbnail.source:'',ll:[+p.coordinates[0].lat,+p.coordinates[0].lon],v:pv,q:(p.pageprops&&p.pageprops.wikibase_item)||''}});
+}
+const WKEEP=/(múze|museum|museo|musée|galéri|gallery|kostol|chrám|church|katedr|cathedr|bazilik|basilic|palác|palace|palazzo|castle|hrad|zámok|château|pamätník|monument|memorial|fontán|fountain|veža|tower|most |bridge|park|záhrad|garden|námest|square|piazza|plaza|tržnic|market)/i;
+const WBAD=/(stanic|nádraž|železni|railway|station|metro|subway|tram|škol|school|gymn[aá]z|universit|univerzit|college|fakult|faculty|nemocnic|hospital|spoločnos|company|corporation|veľvyslan|embassy|\bbank|banka|hotel|futbal|football|soccer|\bclub\b|\bklub\b|stadium|štadión|electoral|volebn|constituenc|municipal|mestská časť|borough|street in|ulica v|road in|bus |autobus|letisk|airport|parking|rozhlas|radio|televí|television|newspaper|noviny|record label|sídlisk|housing|ministr|politic|shopping|nákupn|\bmall\b|police|políci|court of|súd |prison|väzni|business|športov|sports|arena|aréna|cinema|kino|band\b|hudobná skupina|festival|battle|bitka|siege|obliehanie|treaty|zmluva|murder|vražd|disaster|katastrof|riot|protest|election|voľby|school|diocese|diecéz|archdiocese|organi[sz]ation|organizáci|agency|agentúr|software|people|person|politician|footballer|actor|singer|archbishop|cardinal)/i;
+const WCITY=/^(city|capital|town|village|commune|municipality|mesto|hlavné mesto|obec|metropol|comune|stadt|gemeinde|ville|ciudad|miasto|město|hlavní město|district|okres|region|province|provincia|country|krajina|state)/i;
+const wikiOK=i=>i&&i.n&&!WCITY.test(i.d)&&(WKEEP.test(i.n+' '+i.d)||!WBAD.test(i.n+' '+i.d));
+function wikiType(n,d){const s=(n+' '+d).toLowerCase();
+ if(/múze|museum|museo|musée|galéri|gallery|galleria|pinakot|kunsthalle/.test(s))return'muz';
+ if(/vyhliad|viewpoint|lookout|belvedere|observation deck|vyhliadkov/.test(s))return'vyh';
+ if(/tržnic|market|mercato|mercado|markt|marché/.test(s))return'jed';
+ if(/\bpark\b|záhrad|garden|giardin|jardin|jazer|lake|ostrov|island|beach|pláž|\bhill\b|vrch|mountain|forest|river|rieka|botanic/.test(s))return'pri';
+ if(/námest|square|piazza|plaza|platz|štvr|quarter|rione|neighbourhood|neighborhood|district|ulic|street|avenue|boulevard/.test(s))return'stv';
+ return'pam'}
+function addWiki(id,items){
+ const cur=cityPlaces(id).filter(p=>!p.w);let added=0;
+ for(const i of items){if(PL[i.id]){if(PL[i.id].cs&&!PL[i.id].cs.has(id)){PL[i.id].cs.add(id);added++}continue}
+  const nn=norm(i.n);if(cur.some(p=>norm(p.n)===nn||(p.ll&&Math.abs(p.ll[0]-i.ll[0])<0.0008&&Math.abs(p.ll[1]-i.ll[1])<0.0011)))continue;
+  const p={id:i.id,city:id,cs:new Set([id]),v:i.v||0,n:i.n,t:i.t||wikiType(i.n,i.d),ll:i.ll,xy:proj(i.ll[1],i.ll[0]),wimg:i.img,d:i.d,lang:i.lang,pid:i.pid,w:1,g:0,price:'',tip:'',r:0,c:0,rev:[]};
+  PLACES.push(p);PL[p.id]=p;added++;if(ML)mlPlaceMarker(p);else mkPin(p);
+ }
+ if(added){applyFilter();if(!ML)setVB();updCityCounts()}
+}
+let fitDone='';
+async function ensureCityWiki(id){
+ const c=cityObj(id);if(!c)return;
+ const k=wkey(id),cached=store.get(k,null);
+ if(cached&&cached.items){addWiki(id,cached.items);if(Date.now()-cached.t<WIKI_DAYS*864e5){afterWiki(id);return}}
+ if(wikiSt[k]==='loading')return;
+ if(navigator.onLine===false){if(!cached)wikiSt[k]='err';afterWiki(id);return}
+ wikiSt[k]='loading';afterWiki(id);
+ try{
+  const lang=LANGW();let items=(await wikiNear(lang,c.ll[0],c.ll[1])).filter(wikiOK);
+  if(items.length<35&&lang!=='en'){const have=new Set(items.map(i=>i.q).filter(Boolean)),hn=new Set(items.map(i=>norm(i.n)));(await wikiNear('en',c.ll[0],c.ll[1])).filter(wikiOK).forEach(i=>{if((i.q&&have.has(i.q))||hn.has(norm(i.n)))return;items.push(i)})}
+  items.sort((a,b)=>b.v-a.v);items=items.slice(0,50).map(i=>({...i,t:wikiType(i.n,i.d)}));
+  store.set(k,{t:Date.now(),items});wikiSt[k]='done';addWiki(id,items);
+ }catch(e){wikiSt[k]=cached?'done':'err'}
+ afterWiki(id);
+}
+function afterWiki(id){if(cur==='cesty'){const t=curTrip();if(t&&t.dest===id&&tripTab==='plan')renderTrips()}if(!(sel&&sel.k==='city'&&sel.id===id))return;const sh=$('#sheet'),st=sh.scrollTop;renderSheet();sh.scrollTop=st;if(ML&&wikiStatus(id)==='done'&&fitDone!==id){fitDone=id;mlFocus(sel)}}
+async function wikiExtract(p){const k='wx:'+p.id,c=store.get(k,null);if(typeof c==='string'&&c)return c;
+ const j=await wikiApi(p.lang,{prop:'extracts',exintro:'1',explaintext:'1',exsentences:'7',pageids:String(p.pid)});
+ const pg=j.query&&j.query.pages&&j.query.pages[0];const t=((pg&&pg.extract)||'').trim();if(t)store.set(k,t);return t}
+function fillExtract(p){wikiExtract(p).then(t=>{const el=$('#wxT');if(!el||!sel||sel.id!==p.id)return;el.textContent=t||p.d||'Popis zatiaľ nie je k dispozícii.';el.classList.remove('wload')}).catch(()=>{const el=$('#wxT');if(el){el.textContent=p.d||'Popis sa nepodarilo načítať – skontroluj internet.';el.classList.remove('wload')}})}
+const wikiUrl=p=>`https://${p.lang}.wikipedia.org/?curid=${p.pid}`;
+/* --- world city search (Open-Meteo geocoding) --- */
+async function geoSearch(name){
+ const u='https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name,count:'10',language:(settings&&settings.lang)||'sk',format:'json'});
+ const r=await fetch(u);if(!r.ok)return[];const j=await r.json();
+ return (j.results||[]).filter(x=>/^PPL/.test(x.feature_code||'PPL')&&x.country_code).sort((a,b)=>(b.population||0)-(a.population||0)).map(x=>{
+  const cur=Object.entries(CITIES).find(([,c])=>c.cc===x.country_code&&Math.abs(c.ll[0]-x.latitude)<0.25&&Math.abs(c.ll[1]-x.longitude)<0.35);
+  if(cur)return{id:cur[0],n:cur[1].n,cc:cur[1].cc,adm:''};
+  const id='g'+x.id;if(!GEO[id])GEOTMP[id]={n:x.name,cc:x.country_code,ll:[+x.latitude,+x.longitude],adm:x.admin1||'',pop:x.population||0,tz:x.timezone||''};return{id,n:x.name,cc:x.country_code,adm:x.admin1||''}});
+}
+/* --- real map (MapLibre GL + OpenFreeMap) --- */
+let ML=null,mlBoot=false,mlDraftMk=null,mlTapGuard=0;const mlMk=new Map(),mlCity=new Map();
+const darkQ=matchMedia('(prefers-color-scheme: dark)');
+const OFM_STYLE=()=>'https://tiles.openfreemap.org/styles/'+(darkQ.matches?'dark':'positron');
+const mlPal=()=>darkQ.matches?{vis:'#b3566b',wish:'#5b3a46',line:'#f0a58f'}:{vis:'#e8907a',wish:'#dcbcc8',line:'#7a1f33'};
+function loadAsset(tag,attrs){return new Promise(r=>{const e=document.createElement(tag);Object.assign(e,attrs);e.onload=()=>r(true);e.onerror=()=>r(false);document.head.appendChild(e)})}
+function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+async function initRealMap(){
+ if(mlBoot||!hasGL()||navigator.onLine===false)return;mlBoot=true;
+ const B='https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/';
+ const res=await Promise.all([loadAsset('link',{rel:'stylesheet',href:B+'maplibre-gl.css'}),loadAsset('script',{src:B+'maplibre-gl.js'})]);
+ if(!res[1]||!window.maplibregl)return;
+ const el=document.createElement('div');el.id='ml';mapEl.insertBefore(el,mapEl.firstChild);
+ let m;try{m=new maplibregl.Map({container:el,style:OFM_STYLE(),bounds:[[-11,35],[33,62]],fitBoundsOptions:{padding:mlPad()},attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0})}catch(e){el.remove();return}
+ try{m.touchZoomRotate.disableRotation();m.keyboard.disableRotation()}catch(e){}
+ let up=false;const fail=setTimeout(()=>{if(!up){try{m.remove()}catch(e){}el.remove()}},20000);
+ m.on('load',()=>{up=true;clearTimeout(fail);ML=m;mapEl.classList.add('ml');mlOverlays();mlBuildMarkers();mlZoomCls();applySel();if(sel)mlFocus(sel)});
+ m.on('style.load',()=>{if(ML)mlOverlays()});
+ m.on('zoom',mlZoomCls);m.on('click',mlTap);m.on('dragstart',()=>$('#results').classList.remove('on'));
+ try{darkQ.addEventListener('change',()=>{if(ML)ML.setStyle(OFM_STYLE())})}catch(e){}
+}
+function mlColor(){const P=mlPal();return['case',['in',['get','code'],['literal',[...visited]]],P.vis,['in',['get','code'],['literal',[...wish]]],P.wish,'rgba(0,0,0,0)']}
+function mlOverlays(){const m=ML;if(!m)return;
+ try{const lys=(m.getStyle().layers||[]);const fs=lys.find(l=>l.type==='symbol');const before=fs?fs.id:undefined;
+  const data={type:'FeatureCollection',features:WORLDF};
+  if(m.getSource('cty'))m.getSource('cty').setData(data);else m.addSource('cty',{type:'geojson',data});
+  if(!m.getLayer('cfill'))m.addLayer({id:'cfill',type:'fill',source:'cty',paint:{'fill-color':mlColor(),'fill-opacity':['interpolate',['linear'],['zoom'],2,0.6,7,0.4,11,0.14]}},before);
+  if(!m.getLayer('csel'))m.addLayer({id:'csel',type:'line',source:'cty',filter:['==',['get','code'],'__'],paint:{'line-color':mlPal().line,'line-width':2.4}},before);
+  mlPaint();mlApplySel()}catch(e){console.warn(e)}}
+function mlPaint(){if(ML&&ML.getLayer('cfill')){ML.setPaintProperty('cfill','fill-color',mlColor());ML.setPaintProperty('csel','line-color',mlPal().line)}}
+function mlApplySel(){if(!ML)return;if(ML.getLayer('csel'))ML.setFilter('csel',['==',['get','code'],sel&&sel.k==='country'?sel.id:'__']);mlMk.forEach((el,id)=>el.classList.toggle('sel',!!(sel&&sel.k==='place'&&sel.id===id)))}
+function mlMarker(el,ll,off){return new maplibregl.Marker({element:el,anchor:'left',offset:off}).setLngLat([ll[1],ll[0]]).addTo(ML)}
+function mlGuard(el,fn){el.addEventListener('pointerdown',()=>{mlTapGuard=Date.now()});el.addEventListener('click',e=>{e.stopPropagation();mlTapGuard=Date.now();fn()})}
+function mlPlaceMarker(p){if(!ML||!p||!p.ll||mlMk.has(p.id))return;const el=document.createElement('div');el.className='mlp'+(p.g?' gm':'')+(p.u?' mine':'')+(match(p)?'':' off');el.innerHTML=`<i></i><span>${esc(p.n)}</span>`;mlGuard(el,()=>select({k:'place',id:p.id},true));mlMk.set(p.id,el);el._mk=mlMarker(el,p.ll,[-11,0])}
+function mlCityMarker(id){const c=cityObj(id);if(!ML||!c||mlCity.has(id))return;const el=document.createElement('div');el.className='mlc';el.innerHTML=`<b>${cityPlaces(id).length||'•'}</b><span>${esc(c.n)}</span>`;mlGuard(el,()=>select({k:'city',id},true));mlCity.set(id,el);el._mk=mlMarker(el,c.ll,[-14,0])}
+function mlBuildMarkers(){Object.keys(CITIES).forEach(mlCityMarker);Object.keys(GEO).forEach(mlCityMarker);PLACES.forEach(mlPlaceMarker)}
+function mlZoomCls(){if(!ML)return;const z=ML.getZoom();mapEl.classList.toggle('mlz',z>=10.5);mapEl.classList.toggle('mll',z>=13.5)}
+function mlPad(){const r=rect();if(!r.height)return{top:130,bottom:30,left:20,right:60};const mt=$('.mtop'),top=mt?mt.getBoundingClientRect().bottom-r.top+10:130,sh=$('#sheet');const bot=sh&&!sh.hidden&&sh.offsetHeight?r.bottom-sh.getBoundingClientRect().top+14:24;return{top:Math.max(20,Math.min(top,r.height*.4)),bottom:Math.max(20,Math.min(bot,r.height*.62)),left:20,right:64}}
+function ctyBounds(cc){let best=null,ba=-1;for(const f of WORLDF){if(f.properties.code!==cc)continue;for(const poly of f.geometry.coordinates){let a=[1e9,1e9,-1e9,-1e9];for(const[x,y]of poly[0]){if(x<a[0])a[0]=x;if(y<a[1])a[1]=y;if(x>a[2])a[2]=x;if(y>a[3])a[3]=y}const ar=(a[2]-a[0])*(a[3]-a[1]);if(ar>ba){ba=ar;best=a}}}return best?[[best[0],best[1]],[best[2],best[3]]]:null}
+function mlFocus(s){if(!ML||!s)return;const pad=mlPad(),duration=RM?0:900;
+ try{
+ if(s.k==='city'){const c=cityObj(s.id);if(!c)return;const ps=cityPlaces(s.id).filter(p=>p.ll&&Math.abs(p.ll[0]-c.ll[0])<0.12&&Math.abs(p.ll[1]-c.ll[1])<0.18);
+  if(ps.length>=3){const b=new maplibregl.LngLatBounds();ps.forEach(p=>b.extend([p.ll[1],p.ll[0]]));ML.fitBounds(b,{padding:pad,maxZoom:14.5,duration})}else ML.flyTo({center:[c.ll[1],c.ll[0]],zoom:12.3,padding:pad,duration})}
+ else if(s.k==='place'){const p=PL[s.id];if(!p||!p.ll)return;ML.flyTo({center:[p.ll[1],p.ll[0]],zoom:Math.max(ML.getZoom(),15),padding:pad,duration})}
+ else if(s.k==='country'){const b=ctyBounds(s.id)||(EUC[s.id]?[[EUC[s.id].ll[1]-3,EUC[s.id].ll[0]-2],[EUC[s.id].ll[1]+3,EUC[s.id].ll[0]+2]]:null);if(b)ML.fitBounds(b,{padding:pad,maxZoom:6.5,duration})}
+ }catch(e){console.warn(e)}}
+function mlTap(e){
+ if(Date.now()-mlTapGuard<450)return;
+ $('#results').classList.remove('on');
+ if(addMode){if(ML.getZoom()<11){toast('Priblíž si mapu na mesto, kam miesto patrí');return}const{lng,lat}=e.lngLat;select(null);draft={ll:[lat,lng],xy:proj(lng,lat)};draftImg=null;setAdd(false);
+  const el=document.createElement('div');el.className='mlp draft';el.innerHTML='<i></i><span>Nové miesto</span>';mlDraftMk=mlMarker(el,[lat,lng],[-11,0]);sel={k:'add'};renderSheet();return}
+ if(ML.getZoom()<8.5){const f=ML.queryRenderedFeatures(e.point,{layers:['cfill']}).find(x=>x.properties&&x.properties.code);if(f){select({k:'country',id:f.properties.code},false);return}}
+ select(null);
+}
 /* ================= MAP SHEET ================= */
 function applySel(){
  document.querySelectorAll('.c.sel,.fc.sel,.pp.sel').forEach(e=>e.classList.remove('sel'));
+ mlApplySel();
  if(!sel)return;
  if(sel.k==='country')(paths[sel.id]||[]).forEach(e=>e.classList.add('sel'));
  if(sel.k==='place'){const g=mk.querySelector(`.pp[data-p="${sel.id}"]`);if(g){g.classList.add('sel');mk.appendChild(g)}}
 }
 const match=p=>filt==='all'||(filt==='gem'&&p.g)||p.t===filt||(filt==='stv'&&p.t==='pri');
-function applyFilter(){mk.querySelectorAll('.pp').forEach(g=>{const p=PL[g.dataset.p];if(p)g.classList.toggle('off',!match(p))})}
+function applyFilter(){mk.querySelectorAll('.pp').forEach(g=>{const p=PL[g.dataset.p];if(p)g.classList.toggle('off',!match(p))});mlMk.forEach((el,id)=>{const p=PL[id];if(p)el.classList.toggle('off',!match(p))})}
 function select(s,zoom){
  removeDraft();revOpen=false;revImg=null;
  sel=s;applySel();renderSheet();
+ if(s&&s.k==='city'){fitDone='';ensureCityWiki(s.id)}
+ if(s&&s.k==='place'&&PL[s.id]&&PL[s.id].w)fillExtract(PL[s.id]);
  if(!s||!zoom)return;
- if(s.k==='city'){const c=CITIES[s.id];focusBox(boxOf([c.xy,...cityPlaces(s.id).map(p=>p.xy)]),1.4)}
+ if(ML){mlFocus(s);return}
+ if(s.k==='city'){const c=cityObj(s.id);if(!c)return;focusBox(boxOf([c.xy,...cityPlaces(s.id).map(p=>p.xy)]),1.4)}
  else if(s.k==='place'){const p=PL[s.id],r=rect();if(vb.w/r.width>0.03||!inView(p.xy))focusBox({x0:p.xy[0]-.2,y0:p.xy[1]-.2,x1:p.xy[0]+.2,y1:p.xy[1]+.2},1.6)}
  else if(s.k==='country'&&cbox[s.id]){focusBox(cbox[s.id],60)}
 }
 const inView=([x,y])=>x>vb.x&&x<vb.x+vb.w&&y>vb.y&&y<vb.y+vb.h;
 const visBtn=cc=>`<button class="btn vis" data-vis="${cc}" aria-pressed="${visited.has(cc)}">${visited.has(cc)?'✓ Navštívená krajina':'Označiť ako navštívenú'}</button>`;
 const wishBtn=cc=>visited.has(cc)?'':`<button class="btn ghost" data-wish="${cc}" aria-pressed="${wish.has(cc)}">${wish.has(cc)?'★ Chcem ísť':'☆ Chcem ísť'}</button>`;
-function toggleWish(cc){if(wish.has(cc)){wish.delete(cc);toast('Odobraté zo zoznamu Kam chcem ísť')}else{wish.add(cc);toast(`${EUC[cc]?EUC[cc].n:cc} je na tvojom zozname Kam chcem ísť`)}saveWish();refreshVisited();if(sel&&sel.k==='country')renderSheet();if(cur==='profil')renderProfile()}
+function toggleWish(cc){if(wish.has(cc)){wish.delete(cc);toast('Odobraté zo zoznamu Kam chcem ísť')}else{wish.add(cc);toast(`${cName(cc)} je na tvojom zozname Kam chcem ísť`)}saveWish();refreshVisited();if(sel&&sel.k==='country')renderSheet();if(cur==='profil')renderProfile()}
 const countOf=p=>p.c+mine.filter(m=>m.pid===p.id).length;
 function renderSheet(){
  const sh=$('#sheet');let h='';
  if(!sel){sh.hidden=true;sh.innerHTML='';return}
  sh.hidden=false;
  if(sel.k==='country'){
-  const cc=sel.id,e=EUC[cc],d=C[cc];
-  h=`<button class="x" data-close aria-label="Zavrieť">×</button><div class="sh"><span class="code">${cc}</span><div><p class="st">${esc(e?e.n:cc)}</p>${d&&d.cap?`<p class="ss">Hlavné mesto: ${esc(d.cap)}</p>`:''}</div></div><div class="row">${visBtn(cc)}${wishBtn(cc)}</div>`;
+  const cc=sel.id,d=C[cc];
+  h=`<button class="x" data-close aria-label="Zavrieť">×</button><div class="sh"><span class="code">${cc}</span><div><p class="st">${esc(cName(cc))}</p>${d&&d.cap?`<p class="ss">Hlavné mesto: ${esc(d.cap)}</p>`:''}</div></div><div class="row">${visBtn(cc)}${wishBtn(cc)}</div>`;
   if(d&&d.home)h+=`<p class="note">Tu si doma. Ťukni na inú krajinu a uvidíš, čo treba vedieť pred cestou.</p>`;
   else if(d){
    const cs=Object.entries(CITIES).filter(([,c])=>c.cc===cc);
@@ -1118,20 +1448,27 @@ function renderSheet(){
    h+=`<h3 class="sec">Pravidlá a zvyky</h3>${list(d.rules)}<h3 class="sec">Tipy</h3>${list(d.tips)}`;
    if(cs.length)h+=`<h3 class="sec">Podujatia počas roka</h3>${eventsHTML(cs.map(x=>x[0]))}`;
    h+=`<h3 class="sec">Ako sa tam dostať zo Slovenska</h3>${list(d.get)}<h3 class="sec">Autom</h3><p style="margin:0;font-size:15px">${esc(d.drive)}</p><p class="note">Platí pre občanov SR · overené k 11/2026.</p>`;
-  }else h+=`<p class="note">Podrobnosti o tejto krajine zatiaľ nemáme. Môžeš ju aspoň označiť ako navštívenú alebo pridať medzi miesta, kam chceš ísť.</p>`;
+  }else{const gs=Object.entries(GEO).filter(([,c])=>c.cc===cc);h+=facts(cc,(gs[0]&&gs[0][1].tz)||'')+`<p class="note">Podrobného sprievodcu (jedlo, doprava, pravidlá) máme zatiaľ pre ${Object.values(C).filter(x=>x.cur).length} európskych krajín. Mestá v krajine ${esc(cName(cc))} a miesta v nich nájdeš cez vyhľadávanie hore.</p>${gs.length?`<h3 class="sec">Tvoje mestá</h3><div class="row" style="margin-top:0">${gs.map(([id,c])=>`<button class="btn ghost sm" data-open-c="${id}">${esc(c.n)}</button>`).join('')}</div>`:''}`}
  }else if(sel.k==='city'){
-  const c=CITIES[sel.id],d=C[c.cc],arr=cityPlaces(sel.id).filter(match);
-  h=`<button class="x" data-close aria-label="Zavrieť">×</button><div class="sh"><span class="code pin">${arr.length}</span><div><p class="st">${esc(c.n)}</p><p class="ss">${esc(EUC[c.cc].n)} · ${docOf(d)[0]} · ${esc(d.cur.split(' (')[0])}</p></div></div>
-  <div class="row"><button class="btn" data-newtrip="${sel.id}">Naplánovať cestu</button><button class="btn ghost" data-open-cc="${c.cc}">O krajine</button></div>
-  <h3 class="sec">Tipy na miesta${filt!=='all'?' · '+FILTERS.find(f=>f[0]===filt)[1].toLowerCase():''}</h3>${arr.length?placeBtns(arr):'<p class="note">Pre tento filter tu nič nie je.</p>'}
-  <h3 class="sec">Doprava v meste</h3>${transportHTML(sel.id)}`;
+  const id=sel.id,c=cityObj(id);
+  if(!c){h='<button class="x" data-close aria-label="Zavrieť">×</button><p class="note">Mesto sa nenašlo.</p>'}else{
+  const cur=!!CITIES[id],d=CG(c.cc)||CX(c.cc,c.tz),all=cityPlaces(id),arr=all.filter(match),ws=wikiStatus(id);
+  h=`<button class="x" data-close aria-label="Zavrieť">×</button><div class="sh"><span class="code pin">${all.length||'·'}</span><div><p class="st">${esc(c.n)}</p><p class="ss">${esc(cName(c.cc))}${c.adm&&c.adm!==c.n?' · '+esc(c.adm):''}${d?` · ${docOf(d)[0]} · ${esc(d.cur.split(' (')[0])}`:''}</p></div></div>
+  <div class="row"><button class="btn" data-newtrip="${id}">Naplánovať cestu</button><button class="btn ghost" data-open-cc="${c.cc}">O krajine</button></div>
+  <h3 class="sec">Miesta na návštevu${filt!=='all'?' · '+FILTERS.find(f=>f[0]===filt)[1].toLowerCase():''}${all.length?' · '+arr.length:''}</h3>
+  ${arr.length?placeBtns(arr):''}
+  ${ws==='loading'?'<p class="note wload">Načítavam miesta z Wikipédie</p>':ws==='err'?`<p class="note">Miesta sa nepodarilo načítať – skontroluj internet. <button class="lnk" data-wretry="${id}">Skúsiť znova</button></p>`:(!arr.length?'<p class="note">Pre tento filter tu nič nie je.</p>':'')}
+  ${all.some(p=>p.w)?'<p class="note">Popisy a fotky miest: Wikipédia (CC BY-SA).</p>':''}
+  ${cur&&CITIES[id].tr?`<h3 class="sec">Doprava v meste</h3>${transportHTML(id)}`:''}`;}
  }else if(sel.k==='place'){
   const p=PL[sel.id],cn=cityName(p),my=mine.filter(m=>m.pid===p.id).slice().reverse();
   const ups=[...(p.img?[p.img]:[]),...my.filter(m=>m.img).map(m=>m.img),...photos.filter(x=>x.pid===p.id).map(x=>x.img)];
   const form=revOpen?`<form class="card form" id="srev"><div class="starsel">${[1,2,3,4,5].map(i=>`<button type="button" data-sst="${i}" class="${i<=revStars?'on':''}" aria-label="${i} z 5">★</button>`).join('')}</div><textarea id="sT" placeholder="Ako sa ti tu páčilo? Čo si chceš zapamätať…" required></textarea><label>Fotka (nepovinné)<input type="file" id="sImg" accept="image/*"></label>${revImg?`<img src="${revImg}" alt="Náhľad" style="max-height:140px;border-radius:12px;object-fit:cover">`:''}<div class="row" style="margin-top:0"><button class="btn" type="submit">Uložiť</button><button class="btn ghost" type="button" data-revcancel>Zrušiť</button></div></form>`:`<div class="row" style="margin-top:0"><button class="btn sm" data-write="${p.id}">${my.length?'Pridať ďalšie hodnotenie':'Ohodnotiť miesto'}</button></div>`;
   h=`<button class="x" data-close aria-label="Zavrieť">×</button><div class="sh"><span class="code pin"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><div><p class="st">${esc(p.n)}</p><p class="ss">${TYPES[p.t]} · ${esc(cn)}${gemTag(p)}${p.u?'<span class="gem">pridané tebou</span>':''}</p></div></div>
-  <div class="facts" style="grid-template-columns:1fr;margin-top:12px"><div class="fact"><b>Vstup a ceny</b><span>${esc(p.price)}</span></div></div>
-  <div class="tipbox"><b>${p.u?'Tvoj tip':'Tip'}</b>${esc(p.tip)}</div>
+  ${p.wimg?`<img class="wimg" src="${esc(p.wimg)}" alt="" onerror="this.remove()">`:''}
+  ${p.w?`<p class="wx wload" id="wxT">${esc(p.d||'Načítavam popis')}</p><div class="row"><a class="btn ghost sm" href="${wikiUrl(p)}" target="_blank" rel="noopener">Viac na Wikipédii ↗</a></div><p class="note">Zdroj: Wikipédia (CC BY-SA). Otváracie hodiny a ceny si over pred návštevou.</p>`:''}
+  ${p.price?`<div class="facts" style="grid-template-columns:1fr;margin-top:12px"><div class="fact"><b>Vstup a ceny</b><span>${esc(p.price)}</span></div></div>`:''}
+  ${p.tip?`<div class="tipbox"><b>${p.u?'Tvoj tip':'Tip'}</b>${esc(p.tip)}</div>`:''}
   <h3 class="sec">Tvoje fotky${ups.length?' · '+ups.length:''}</h3><div class="photos">${ups.map(u=>`<span class="ph"><img src="${u}" alt="Tvoja fotka"></span>`).join('')}<label class="ph add">+ Pridať fotku<input type="file" id="phAdd" accept="image/*" hidden></label></div>
   <h3 class="sec">Tvoje hodnotenie</h3>${form}${my.map(m=>revHTML(myName(),m.s,m.d||'',m.t,true,m.img)).join('')}
   ${p.city?`<div class="row"><button class="btn ghost" data-open-c="${p.city}">Späť na ${esc(cn)}</button></div>`:''}`;
@@ -1153,12 +1490,27 @@ function revHTML(u,s,d,t,isMe,img){return `<div class="rev"><div class="rh"><spa
 /* filters + search */
 function renderFilters(){$('#filters').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${tr(l)}</button>`).join('')}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;$('#filters').querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));applyFilter();if(sel&&sel.k==='city')renderSheet()});
+let qT=0,qSeq=0;
+function localResults(q){
+ const cs=[...Object.entries(CITIES),...Object.entries(GEO)].filter(([,c])=>norm(c.n).includes(q)).map(([id,c])=>['city',id,c.n,(CITIES[id]?'mesto s tipmi · ':'mesto · ')+cName(c.cc)]);
+ const cc=wlist().filter(c=>norm(c.n).includes(q)).map(c=>['country',c.c,c.n,'krajina']);
+ const ps=PLACES.filter(p=>norm(p.n).includes(q)).map(p=>['place',p.id,p.n,cityName(p)]);
+ return [...cs.slice(0,4),...cc.slice(0,3),...ps.slice(0,5)];
+}
+const resHTML=res=>res.map(r=>`<button data-res="${r[0]}:${r[1]}">${esc(r[2])}<span>${esc(r[3])}</span></button>`).join('');
+const NOHIT='<p class="note" style="padding:12px 14px;margin:0">Nič sa nenašlo.</p>';
 $('#q').addEventListener('input',e=>{
- const q=norm(e.target.value.trim()),box=$('#results');
+ const raw=e.target.value.trim(),q=norm(raw),box=$('#results');clearTimeout(qT);const seq=++qSeq;
  if(!q){box.classList.remove('on');return}
- const res=[...Object.entries(CITIES).filter(([,c])=>norm(c.n).includes(q)).map(([id,c])=>['city',id,c.n,'mesto']),...EU.filter(c=>norm(c.n).includes(q)).map(c=>['country',c.c,c.n,'krajina']),...PLACES.filter(p=>norm(p.n).includes(q)).map(p=>['place',p.id,p.n,cityName(p)])].slice(0,8);
- box.innerHTML=res.length?res.map(r=>`<button data-res="${r[0]}:${r[1]}">${esc(r[2])}<span>${esc(r[3])}</span></button>`).join(''):'<p class="note" style="padding:12px 14px;margin:0">Nič sa nenašlo.</p>';
- box.classList.add('on');
+ const loc=localResults(q),net=raw.length>=2&&navigator.onLine!==false;
+ box.innerHTML=(resHTML(loc)+(net?'<p class="note wload" style="padding:10px 14px;margin:0">Hľadám mestá vo svete</p>':''))||NOHIT;box.classList.add('on');
+ if(!net)return;
+ qT=setTimeout(async()=>{let g=[];try{g=await geoSearch(raw)}catch(err){}
+  if(seq!==qSeq)return;
+  const lc=loc.filter(r=>r[0]==='city'),known=new Set(lc.map(r=>r[1]));
+  const rem=g.filter(x=>!known.has(x.id)).map(x=>['city',x.id,x.n,'mesto · '+cName(x.cc)+(x.adm&&x.adm!==x.n?' · '+x.adm:'')]);
+  const all=[...lc,...rem.slice(0,6),...loc.filter(r=>r[0]!=='city')];
+  box.innerHTML=all.length?resHTML(all):NOHIT;box.classList.add('on')},350);
 });
 
 /* ================= TRIPS ================= */
@@ -1179,7 +1531,7 @@ function schedule(dates){
  return{order,moved:best.p.some((v,i)=>v!==i),issues:order.map((b,i)=>pen(b.id,dates[i])).filter(x=>x[0]>=100).map(x=>x[1]),why:bl.map((b,i)=>pen(b.id,dates[i])).filter(x=>x[0]>0).map(x=>x[1])};
 }
 const tripDates=t=>Array.from({length:t.days},(_,i)=>addD(parseD(t.date),i));
-const destName=dest=>dest==='jadran'?'Jadran autom':CITIES[dest].n;
+const destName=dest=>dest==='jadran'?'Jadran autom':((cityObj(dest)||{}).n||'Cesta');
 let trips=store.get('trips',[]);if(!Array.isArray(trips))trips=[];
 let curId=store.get('cur',null);if(!trips.some(t=>t.id===curId))curId=trips[0]?trips[0].id:null;
 const curTrip=()=>trips.find(t=>t.id===curId)||trips[0];
@@ -1192,8 +1544,8 @@ function renderTrips(){
  if(tripForm){h+=tripFormHTML();out.innerHTML=h;return}
  if(!t){h+=`<div class="card empty" style="margin-top:12px"><p class="st" style="font-size:20px">Zatiaľ nemáš žiadnu cestu</p><p class="note">Ťukni na + Nová cesta alebo na mape vyber mesto a daj Naplánovať cestu.</p><div class="row" style="justify-content:center"><button class="btn" data-tripnew>+ Nová cesta</button></div></div>`;out.innerHTML=h;return}
  const dates=tripDates(t),dN=dates[dates.length-1],n=t.days;
- const cc=t.dest==='jadran'?null:CITIES[t.dest].cc;
- h+=`<div class="hero"><p>${t.dest==='jadran'?'Roadtrip':esc(EUC[cc].n)}</p><h2>${esc(destName(t.dest))} na ${n} ${pl(n,'deň','dni','dní')}</h2><p>${fmtRange(dates[0],dN)} · ${n>1?DN[dates[0].getDay()]+' – '+DN[dN.getDay()]:DN[dates[0].getDay()]}</p><div class="hchips">${(t.dest==='jadran'?['Chorvátsko + Čierna Hora','Občiansky preukaz','Euro']:chipsFor(cc)).map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="hbtn" data-tripedit>${tr('Upraviť cestu')}</button><button class="hbtn sos" data-sos>SOS</button></div>`;
+ const cc=t.dest==='jadran'?null:((cityObj(t.dest)||{}).cc||null);
+ h+=`<div class="hero"><p>${t.dest==='jadran'?'Roadtrip':esc(cName(cc))}</p><h2>${esc(destName(t.dest))} na ${n} ${pl(n,'deň','dni','dní')}</h2><p>${fmtRange(dates[0],dN)} · ${n>1?DN[dates[0].getDay()]+' – '+DN[dN.getDay()]:DN[dates[0].getDay()]}</p><div class="hchips">${(t.dest==='jadran'?['Chorvátsko + Čierna Hora','Občiansky preukaz','Euro']:chipsFor(cc,(cityObj(t.dest)||{}).tz)).map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="hbtn" data-tripedit>${tr('Upraviť cestu')}</button><button class="hbtn sos" data-sos>SOS</button></div>`;
  const past=tripEnd(t)<addD(new Date(),0);
  if(!past)h+=docBox(t);
  else{const m=memories.find(x=>x.trip===t.id);h+=alertB(m?'Spomienka je uložená':'Cesta sa skončila',m?`Nájdeš ju v profile.<div class="row"><button class="btn ghost" data-mem="${m.id}">Otvoriť spomienku</button></div>`:`Ulož si ju do profilu ako spomienku – s fotkami a pár slovami.<div class="row"><button class="btn" data-trip2mem>Uložiť ako spomienku</button></div>`,'info')}
@@ -1208,23 +1560,23 @@ function renderTrips(){
 }
 function tripFormHTML(){
  const f=tripForm;
- const opts=`<optgroup label="Mesto">${Object.entries(CITIES).map(([id,c])=>`<option value="${id}"${f.dest===id?' selected':''}>${esc(c.n)}${id==='rim'?' (najpodrobnejší plán)':''}</option>`).join('')}</optgroup><optgroup label="Roadtrip"><option value="jadran"${f.dest==='jadran'?' selected':''}>Jadran autom: Zadar → Kotor</option></optgroup>`;
+ const opts=`<optgroup label="Mesto">${Object.entries(CITIES).map(([id,c])=>`<option value="${id}"${f.dest===id?' selected':''}>${esc(c.n)}${id==='rim'?' (najpodrobnejší plán)':''}</option>`).join('')}</optgroup>${Object.keys(GEO).length?`<optgroup label="Tvoje mestá vo svete">${Object.entries(GEO).map(([id,c])=>`<option value="${id}"${f.dest===id?' selected':''}>${esc(c.n)} · ${esc(cName(c.cc))}</option>`).join('')}</optgroup>`:''}<optgroup label="Roadtrip"><option value="jadran"${f.dest==='jadran'?' selected':''}>Jadran autom: Zadar → Kotor</option></optgroup>`;
  return `<form class="card form" id="tform" style="margin-top:10px"><p class="st" style="font-size:19px">${f.isNew?'Nová cesta':'Upraviť cestu'}</p>
  <label>Kam<select id="fDest">${opts}</select></label>
  <div class="two"><label>Príchod<input type="date" id="fDate" value="${f.date}" required></label><div class="lab">Počet dní<div class="stepper"><button type="button" data-fd="-1" aria-label="Menej dní">−</button><output id="fDays">${f.days}</output><button type="button" data-fd="1" aria-label="Viac dní">+</button></div></div></div>
  <label>Rozpočet (€)<input type="number" id="fBud" min="0" step="10" inputmode="decimal" value="${f.budget}"></label>
- <p class="note" style="margin:0">Odkiaľ: <b>Slovensko (Bratislava)</b> · občianstvo SR.</p>
+ <p class="note" style="margin:0">Odkiaľ: <b>Slovensko (Bratislava)</b> · občianstvo SR. Iné mesto vo svete vyhľadaj na mape a ťukni na Naplánovať cestu.</p>
  <div class="row"><button class="btn" type="submit">${f.isNew?'Vytvoriť cestu':'Uložiť'}</button><button class="btn ghost" type="button" data-tripcancel>Zrušiť</button>${!f.isNew?'<button class="btn ghost" type="button" data-tripdel>Vymazať cestu</button>':''}</div></form>`;
 }
 
 /* --- plan --- */
 function eventAlerts(ids,dates){const out=[];const y=dates[0].getFullYear();ids.forEach(id=>eventsOf(id,y).forEach(e=>{if(e.d){const hit=dates.find(d=>d.getMonth()+1===e.m&&d.getDate()===e.d);if(hit)out.push(alertB(`Počas tvojej cesty: ${esc(e.n)}`,`${fmtD(hit)} – ${esc(e.t)}`,'info'))}}));return out}
 function stopHTML(st){const p=st[3]&&PL[st[3]];return `<div class="stop"><time>${st[0]}</time><div><b>${esc(st[1])}${p?gemTag(p):''}</b><p>${esc(st[2])}</p>${st[3]?`<button class="lnk" data-open-p="${st[3]}">Ukázať na mape →</button>`:''}</div></div>`}
-function nnOrder(ps){if(!ps.length)return ps;const rest=ps.slice().sort((a,b)=>b.r-a.r);const out=[rest.shift()];while(rest.length){const l=out[out.length-1];let bi=0,bd=1e9;rest.forEach((p,i)=>{const d=Math.hypot(p.xy[0]-l.xy[0],p.xy[1]-l.xy[1]);if(d<bd){bd=d;bi=i}});out.push(rest.splice(bi,1)[0])}return out}
+function nnOrder(ps){if(!ps.length)return ps;const rest=ps.slice().sort((a,b)=>(b.r-a.r)||((b.v||0)-(a.v||0)));const out=[rest.shift()];while(rest.length){const l=out[out.length-1];let bi=0,bd=1e9;rest.forEach((p,i)=>{const d=Math.hypot(p.xy[0]-l.xy[0],p.xy[1]-l.xy[1]);if(d<bd){bd=d;bi=i}});out.push(rest.splice(bi,1)[0])}return out}
 function autoPlan(id,dates){
- const ps=nnOrder(cityPlaces(id)),n=dates.length,per=Math.max(2,Math.min(4,Math.ceil(ps.length/n))),food=CITIES[id].food||C[CITIES[id].cc].food,T=['09:00','11:00','15:00','17:30'];
+ const cc0=(cityObj(id)||{}).cc,ps=nnOrder(cityPlaces(id).slice(0,Math.max(12,dates.length*4))),n=dates.length,per=Math.max(2,Math.min(4,Math.ceil(ps.length/n))),food=(CITIES[id]&&CITIES[id].food)||(C[cc0]&&C[cc0].food)||null,T=['09:00','11:00','15:00','17:30'];
  return dates.map((d,i)=>{const ch=ps.splice(0,per);if(!ch.length)return{t:'Voľnejší deň',stops:[['10:00','Podľa nálady','Vráť sa tam, kde sa ti páčilo najviac, alebo si na mape vyber miesta s filtrom „Mimo davov“.']]};
-  const stops=[];ch.forEach((p,j)=>{stops.push([T[j],p.n,p.tip,p.id]);if(j===1||(ch.length===1&&j===0))stops.push(['13:00','Obed','Ochutnaj: '+food[i%food.length]+'.'])});
+  const stops=[];ch.forEach((p,j)=>{stops.push([T[j],p.n,p.tip||p.d||'',p.id]);if(j===1||(ch.length===1&&j===0))stops.push(['13:00','Obed',food?'Ochutnaj: '+food[i%food.length]+'.':'Najedz sa v okolí – kde sedia miestni, tam býva dobre a lacnejšie.'])});
   stops.sort((a,b)=>a[0].localeCompare(b[0]));return{t:ch.map(p=>p.n).slice(0,2).join(' a '),stops}});
 }
 function planHTML(t,dates){
@@ -1248,9 +1600,10 @@ function planHTML(t,dates){
   h+=sec('Trasa',ROAD.legs.map(l=>`<div class="stop road"><span class="km">${l.km}<br>${l.h}</span><div><b>${esc(l.a)} → ${esc(l.b)}</b><p>${esc(l.d)}</p><p style="color:var(--ink);font-weight:700">${esc(l.nt)}</p>${l.c?`<button class="lnk" data-open-c="${l.c}">${esc(CITIES[l.c].n)} na mape →</button>`:''}</div></div>`).join(''));
   h+=sec('Na čo myslieť',list(ROAD.tips));
  }else{
-  const c=CITIES[t.dest],d=C[c.cc];
-  h+=eventAlerts([t.dest],dates).join('');
-  if(d.best[mo]===3)h+=alertB(`${cap1(MN[mo])} je ideálny mesiac`,'Vybraný termín patrí k najlepším.','info');
+  const c=cityObj(t.dest),d=c&&CG(c.cc);
+  if(CITIES[t.dest])h+=eventAlerts([t.dest],dates).join('');
+  if(d&&d.best[mo]===3)h+=alertB(`${cap1(MN[mo])} je ideálny mesiac`,'Vybraný termín patrí k najlepším.','info');
+  if(!CITIES[t.dest]&&!cityPlaces(t.dest).length){const ws=wikiStatus(t.dest);if(ws!=='loading'&&ws!=='err')ensureCityWiki(t.dest);h+=ws==='err'?`<p class="note">Miesta pre plán sa nepodarilo načítať – skontroluj internet. <button class="lnk" data-wretry2="${t.dest}">Skúsiť znova</button></p>`:'<p class="note wload">Skladám plán z miest v meste</p>';return h}
   h+=sec('Deň po dni',autoPlan(t.dest,dates).map((b,i)=>`<div class="day"><h3>Deň ${i+1} · ${esc(b.t)}</h3><p class="dd">${fmtD(dates[i])}</p>${b.stops.map(stopHTML).join('')}</div>`).join(''));
   h+=`<p class="note">Plán je poskladaný z miest na mape podľa toho, ako sú blízko seba.</p>`;
  }
@@ -1332,7 +1685,7 @@ function compress(file,max,cb){const url=URL.createObjectURL(file);const img=new
 const RATES={CZK:24.378,HUF:365.08,PLN:4.4038,GBP:0.83618,CHF:0.9234,NOK:10.6145},RATE_D='11. 11. 2026';
 const CSYM={CZK:'Kč',HUF:'Ft',PLN:'zł',GBP:'£',CHF:'CHF',NOK:'kr',EUR:'€'};
 const QUICK={CZK:[100,500,1000],HUF:[1000,5000,20000],PLN:[10,50,100],GBP:[5,20,50],CHF:[5,20,50],NOK:[100,500,1000]};
-const tripCur=t=>{if(t.dest==='jadran')return null;const m=C[CITIES[t.dest].cc].cur.match(/\(([A-Z]{3})\)/);return m&&RATES[m[1]]?m[1]:null};
+const tripCur=t=>{if(t.dest==='jadran')return null;const c0=cityObj(t.dest),d0=c0&&(CG(c0.cc)||CX(c0.cc));if(!d0)return null;const m=d0.cur.match(/\(([A-Z]{3})\)/);return m&&RATES[m[1]]?m[1]:null};
 const numF=(v,d)=>v.toLocaleString('sk-SK',{minimumFractionDigits:0,maximumFractionDigits:d});
 const fmtCur=(v,c)=>c==='EUR'?eur(v):`${numF(v,c==='HUF'?0:2)} ${CSYM[c]}`;
 let expCur='';
@@ -1344,9 +1697,9 @@ const CLIM={rim:{src:'meteostanica letiska Ciampino, priemer rokov 1991–2020',
 function weatherHTML(t,dates){const c=CLIM[t.dest],mo=dates[0].getMonth(),days=Math.ceil((dates[0]-new Date())/864e5),fc=addD(dates[0],-7);
  if(!c)return `<p class="note" style="margin:0">Typické počasie zatiaľ poznáme len pre Rím. Týždeň pred odchodom si pozri predpoveď.</p>`;
  return `<p style="margin:0;font-size:15px">Typické počasie v ${MNL[mo]} – dlhodobý priemer z meraní (${c.src}).</p><div class="stats"><div class="stat"><strong>${Math.round(c.mx[mo])} °C</strong><span>cez deň</span></div><div class="stat"><strong>${Math.round(c.mn[mo])} °C</strong><span>v noci</span></div><div class="stat"><strong>${c.rd[mo]}</strong><span>dní s dažďom za mesiac</span></div></div><p class="note">${days>7?`Toto nie je predpoveď. Skutočná predpoveď na dni tvojej cesty sa zobrazí od ${fc.getDate()}. ${fc.getMonth()+1}. – ďalej dopredu nie je spoľahlivá.`:'Pozri si predpoveď počasia na dni tvojej cesty.'}</p>`}
-function sosHTML(t){const ccs=t.dest==='jadran'?['HR','ME']:[CITIES[t.dest].cc],uk=ccs.includes('GB'),d=C[ccs[0]];
+function sosHTML(t){const ccs=t.dest==='jadran'?['HR','ME']:[(cityObj(t.dest)||{}).cc],uk=ccs.includes('GB'),d=CG(ccs[0]),far=!d&&!EUM.has(ccs[0]);
  return `<p class="st">SOS · ${esc(destName(t.dest))}</p>
- <a class="sosnum" href="tel:112"><b>112</b><span>Tiesňová linka – polícia, záchranka aj hasiči. Funguje v celej EÚ${uk?' aj v Spojenom kráľovstve (tam aj 999)':''}${ccs.includes('ME')?' aj v Čiernej Hore':''}.</span></a>
+ ${far&&EMN[ccs[0]]?EMN[ccs[0]].map(([n,l])=>`<a class="sosnum" href="tel:${n}"><b>${n}</b><span>${cap1(l)} · ${esc(cName(ccs[0]))}</span></a>`).join(''):`<a class="sosnum" href="tel:112"><b>112</b><span>${far?'Tiesňová linka EÚ. V krajine '+esc(cName(ccs[0]))+' môže platiť iné číslo – over si ho pred cestou a ulož do mobilu.':`Tiesňová linka – polícia, záchranka aj hasiči. Funguje v celej EÚ${uk?' aj v Spojenom kráľovstve (tam aj 999)':''}${ccs.includes('ME')?' aj v Čiernej Hore':''}.`}</span></a>`}
  <h3 class="sec">Stratil(a) si doklady?</h3><ol class="steps">
  <li>Nahlás stratu alebo krádež na miestnej polícii a vypýtaj si potvrdenie.</li>
  <li>Kontaktuj slovenské veľvyslanectvo. Telefónne číslo ti príde v SMS po prekročení hraníc, nájdeš ho aj na mzv.sk.</li>
@@ -1354,7 +1707,7 @@ function sosHTML(t){const ccs=t.dest==='jadran'?['HR','ME']:[CITIES[t.dest].cc],
  <li>Ak v krajine slovenské veľvyslanectvo nie je, pomôže ti veľvyslanectvo iného štátu EÚ.</li>
  <li>Nahlásený doklad je neplatný, aj keby sa našiel. Doma si vybav nový.</li></ol>
  <h3 class="sec">Ukradli ti kartu alebo mobil?</h3><ul class="list"><li>Kartu hneď zablokuj v appke banky alebo cez linku banky.</li><li>Pri mobile zmeň heslá a u operátora zablokuj SIM kartu.</li></ul>
- <h3 class="sec">Zdravie</h3><ul class="list">${[...new Set(ccs.map(c=>C[c].hea))].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Číslo na asistenčnú službu poisťovne maj uložené v mobile.</li></ul>
+ <h3 class="sec">Zdravie</h3><ul class="list">${far?'<li>Mimo EÚ neplatí európsky preukaz poistenca – maj cestovné poistenie s liečebnými nákladmi.</li>':[...new Set(ccs.map(c=>(CG(c)||CX(c)).hea))].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Číslo na asistenčnú službu poisťovne maj uložené v mobile.</li></ul>
  <p class="note">Tip: pred cestou si odfoť doklady a fotky ulož aj mimo mobilu. Táto obrazovka funguje aj bez internetu.</p>`}
 /* --- info --- */
 function infoHTML(t,dates){
@@ -1366,7 +1719,16 @@ function infoHTML(t,dates){
   h+=sec('Podujatia na trase',eventsHTML(['spl','dbv','kot'],dates));
   return h;
  }
- const c=CITIES[t.dest],d=C[c.cc],isR=t.dest==='rim';
+ const c=cityObj(t.dest)||{cc:''},d=CG(c.cc),isR=t.dest==='rim';
+ if(!CITIES[t.dest]){
+  h+=sec('Doklady a základ',facts(c.cc,c.tz)+(!d&&!EUM.has(c.cc)?`<p class="note">Mimo EÚ počítaj s pasom platným ešte aspoň 6 mesiacov po návrate. Víza a podmienky vstupu do krajiny ${esc(cName(c.cc))} si over pred cestou na mzv.sk.</p>`:''));
+  {const cu=tripCur(t);if(cu)h+=sec('Mena a prepočet',fxHTML(cu))}
+  h+=sec('Počasie',weatherHTML(t,dates));
+  h+=sec('Keď niečo nejde podľa plánu',`<p style="margin:0;font-size:15px">Tiesňová linka, strata dokladov, ukradnutá karta.</p><div class="row"><button class="btn ghost" data-sos>Otvoriť SOS</button></div>`);
+  if(d){h+=sec('Doprava po krajine',`<p style="margin:0;font-size:15px">${esc(d.move)}</p>`);if(d.limits)h+=sec('Obmedzenia v doprave',list(d.limits));h+=sec('Ochutnaj',list(d.food));h+=sec('Pravidlá a zvyky',list(d.rules));h+=sec('Ušetri',list(d.tips));h+=sec('Ako sa tam dostať zo Slovenska',list(d.get));h+=sec('Kedy ísť',months(d.best,mo))}
+  h+=`<p class="note">Miesta v pláne sú z Wikipédie. Otváracie hodiny, ceny a pravidlá si pred cestou over.</p>`;
+  return h;
+ }
  h+=sec('Doklady a základ',facts(c.cc));
  {const cu=tripCur(t);if(cu)h+=sec('Mena a prepočet',fxHTML(cu))}
  h+=sec('Počasie',weatherHTML(t,dates));
@@ -1388,6 +1750,7 @@ function infoHTML(t,dates){
 /* trips events */
 $('#tripOut').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.wretry2){wikiSt[wkey(b.dataset.wretry2)]='';ensureCityWiki(b.dataset.wretry2);renderTrips();return}
  const t=curTrip();
  if(b.dataset.trip){curId=b.dataset.trip;tripForm=null;tixForm=false;saveTrips();renderTrips();return}
  if(b.dataset.tripnew!==undefined){tripForm={isNew:1,dest:'rim',date:isoD(addD(new Date(),30)),days:3,budget:400};renderTrips();return}
@@ -1422,10 +1785,11 @@ $('#tripOut').addEventListener('submit',e=>{
 $('#tview').addEventListener('click',e=>{const b=e.target.closest('[data-deltix]');if(b){const t=curTrip();t.tix=t.tix.filter(x=>x.id!==b.dataset.deltix);saveTrips();$('#tview').classList.remove('on');renderTrips();toast('Vstupenka vymazaná')}});
 
 /* ================= MAP COMMUNITY: photos, reviews, new places ================= */
-function saveMyPlaces(){const arr=PLACES.filter(p=>p.u).map(({id,city,n,t,tip,g,xy,img})=>({id,city,n,t,tip,g,xy,img}));store.set('myplaces',arr)}
+function saveMyPlaces(){const arr=PLACES.filter(p=>p.u).map(({id,city,n,t,tip,g,xy,ll,img})=>({id,city,n,t,tip,g,xy,ll,img}));store.set('myplaces',arr)}
 const sheetEl=$('#sheet');
 sheetEl.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.wretry){wikiSt[wkey(b.dataset.wretry)]='';ensureCityWiki(b.dataset.wretry);return}
  if(b.dataset.sst){revStars=+b.dataset.sst;sheetEl.querySelectorAll('[data-sst]').forEach(x=>x.classList.toggle('on',+x.dataset.sst<=revStars));return}
  if(b.dataset.revcancel!==undefined){revOpen=false;revImg=null;renderSheet();return}
  if(b.dataset.addcancel!==undefined){draft=null;select(null);return}
@@ -1439,7 +1803,7 @@ sheetEl.addEventListener('change',e=>{
 sheetEl.addEventListener('submit',e=>{
  e.preventDefault();
  if(e.target.id==='srev'){const t=$('#sT').value.trim();if(!t){$('#sT').focus();return}const p=PL[sel.id];const nd=new Date();mine.push({pid:p.id,s:revStars,t,img:revImg,d:`${nd.getDate()}. ${nd.getMonth()+1}. ${nd.getFullYear()}`});store.set('mine',mine);revOpen=false;revImg=null;renderSheet();toast('Uložené')}
- if(e.target.id==='addForm'){const n=$('#aN').value.trim();if(!n){$('#aN').focus();return}if(!draft)return;const id='u'+Date.now();const p={id,city:nearestCity(draft.xy),n,t:$('#aT').value,tip:$('#aTip').value.trim()||'Bez popisu.',g:$('#aG').checked?1:0,xy:draft.xy,img:draftImg,r:0,c:0,price:'Pridané tebou',rev:[],u:1};PLACES.push(p);PL[id]=p;removeDraft();mkPin(p);saveMyPlaces();updCityCounts();draft=null;draftImg=null;select({k:'place',id},false);applyFilter();setVB();toast('Miesto pridané na mapu')}
+ if(e.target.id==='addForm'){const n=$('#aN').value.trim();if(!n){$('#aN').focus();return}if(!draft)return;const id='u'+Date.now();const p={id,city:nearestCity(draft.xy),n,t:$('#aT').value,tip:$('#aTip').value.trim()||'Bez popisu.',g:$('#aG').checked?1:0,xy:draft.xy,ll:draft.ll||null,img:draftImg,r:0,c:0,price:'Pridané tebou',rev:[],u:1};PLACES.push(p);PL[id]=p;removeDraft();mkPin(p);if(ML)mlPlaceMarker(p);saveMyPlaces();updCityCounts();draft=null;draftImg=null;select({k:'place',id},false);applyFilter();setVB();toast('Miesto pridané na mapu')}
 });
 
 function rel(ts){const d=(Date.now()-ts)/6e4;if(d<1)return'práve teraz';if(d<60)return`pred ${Math.round(d)} min`;const h=d/60;if(h<24)return`pred ${Math.round(h)} h`;const dd=Math.floor(h/24);return dd===1?'včera':`pred ${dd} dňami`}
@@ -1451,7 +1815,7 @@ function ntfList(){
   if(days>0)L.push({id:`trip-${t.id}-${t.date}`,ty:'trip',tx:`${nm}: do cesty zostáva ${days} ${pl(days,'deň','dni','dní')}. Skontroluj doklady a vstupenky.`,ts:now-1.2*H,go:{trip:t.id,tab:'plan'}});
   if(t.dest==='rim'){const op=addD(d0,-30);L.push({id:`kol-${t.id}-${t.date}`,ty:'remind',tx:`Lístky do Kolosea na ${d0.getDate()}. ${d0.getMonth()+1}. sa začnú predávať ${op.getDate()}. ${op.getMonth()+1}. ${op.getFullYear()} – 30 dní vopred.`,ts:now-1.5*H,go:{trip:t.id,tab:'tix'}})}
   if(t.dest==='lon')L.push({id:`eta-${t.id}`,ty:'remind',tx:'Cesta do Londýna: vybav si ETA (20 £) a maj platný pas – občiansky neuznávajú.',ts:now-1.5*H,go:{trip:t.id,tab:'info'}});
-  if(t.dest!=='jadran'&&CITIES[t.dest].cc==='IT'){const fs=tripDates(t).find(isFirstSun);if(fs)L.push({id:`fs-${t.id}-${t.date}`,ty:'tip',tx:`Na tvojej ceste je prvá nedeľa v mesiaci (${fs.getDate()}. ${fs.getMonth()+1}.) – štátne múzeá majú vstup zadarmo.`,ts:now-5*H,go:{trip:t.id,tab:'plan'}})}
+  if(t.dest!=='jadran'&&CITIES[t.dest]&&CITIES[t.dest].cc==='IT'){const fs=tripDates(t).find(isFirstSun);if(fs)L.push({id:`fs-${t.id}-${t.date}`,ty:'tip',tx:`Na tvojej ceste je prvá nedeľa v mesiaci (${fs.getDate()}. ${fs.getMonth()+1}.) – štátne múzeá majú vstup zadarmo.`,ts:now-5*H,go:{trip:t.id,tab:'plan'}})}
  });
  if(settings.ntf.docs)L.push(...docAlerts());
  const CM={friend:'social',msg:'social',group:'social',like:'social',photo:'social',trip:'trips',remind:'trips',tip:'tips',alert:'strikes',doc:'docs'};
@@ -1495,13 +1859,13 @@ function settle(b){const cr=[],db=[];Object.entries(b).forEach(([k,v])=>{v=Math.
 /* ================= PACKING ================= */
 function packList(t){
  const dates=tripDates(t),mo=dates[0].getMonth(),n=t.days,road=t.dest==='jadran';
- const ccs=road?['HR','ME']:[CITIES[t.dest].cc],ds=ccs.map(c=>C[c]);
+ const ccs=road?['HR','ME']:[(cityObj(t.dest)||{}).cc],ds=ccs.map(c=>CG(c)||CX(c)),far=!road&&ds.some(d=>d.doc==='pas2');
  const summer=mo>=5&&mo<=8,cold=mo>=10||mo<=2;
  const sea=summer&&(road||['spl','dbv','kot','bcn','lis','ath'].includes(t.dest));
  const nonEur=ds.filter(d=>!d.cur.startsWith('Euro')).map(d=>(d.cur.match(/\(([A-Z]{3})\)/)||[])[1]).filter(Boolean);
  const L=[];
- L.push(['Doklady a peniaze',[...(ds.some(d=>d.doc==='pas')?['Cestovný pas platný počas celého pobytu (občiansky neuznávajú)','ETA – elektronické povolenie, vybav vopred']:['Občiansky preukaz alebo pas platný počas celej cesty']),ds.every(d=>d.hea===EP)?'Európsky preukaz poistenca (modrá kartička)':'Cestovné poistenie (doklad v mobile)','Platobná karta + záložná karta',nonEur.length?`Trochu hotovosti v miestnej mene (${nonEur.join(', ')})`:'Trochu hotovosti v eurách','ISIC karta, ak študuješ – zľavy na vstupné',...(road?['Vodičský preukaz','Zelená karta (PZP) – over platnosť pre Čiernu Horu','Diaľničná známka e-matrica (Maďarsko)']:[])]]);
- L.push(['Elektronika',['Mobil a nabíjačka','Powerbanka','Slúchadlá',...(ds.some(d=>/^G/.test(d.plug))?['Adaptér do zásuvky typu G']:[]),...(ds.some(d=>!d.roam)?['eSIM alebo dátový balík – krajina je mimo roamingu EÚ']:[])]]);
+ L.push(['Doklady a peniaze',[...(far?['Cestovný pas platný ešte aspoň 6 mesiacov po návrate','Víza alebo elektronické povolenie – over si ich pred cestou na mzv.sk']:ds.some(d=>d.doc==='pas')?['Cestovný pas platný počas celého pobytu (občiansky neuznávajú)','ETA – elektronické povolenie, vybav vopred']:['Občiansky preukaz alebo pas platný počas celej cesty']),!far&&ds.every(d=>d.hea===EP)?'Európsky preukaz poistenca (modrá kartička)':'Cestovné poistenie (doklad v mobile)','Platobná karta + záložná karta',nonEur.length?`Trochu hotovosti v miestnej mene (${nonEur.join(', ')})`:'Trochu hotovosti v eurách','ISIC karta, ak študuješ – zľavy na vstupné',...(road?['Vodičský preukaz','Zelená karta (PZP) – over platnosť pre Čiernu Horu','Diaľničná známka e-matrica (Maďarsko)']:[])]]);
+ L.push(['Elektronika',['Mobil a nabíjačka','Powerbanka','Slúchadlá',...(ds.some(d=>/^G/.test(d.plug))?['Adaptér do zásuvky typu G']:[]),...(ds.some(d=>!d.roam)||far?['eSIM alebo dátový balík – krajina je mimo roamingu EÚ']:[]),...(far?['Adaptér do zásuvky – over si typ zásuviek v krajine']:[])]]);
  L.push(['Oblečenie',[`Spodná bielizeň a ponožky (${Math.min(n+1,8)}×)`,`Tričká (${Math.min(n,6)}×)`,'Nohavice alebo sukňa','Pohodlná obuv na celodenné chodenie',...(summer?['Šortky','Slnečné okuliare a šiltovka']:[]),...(cold?['Teplá bunda, čiapka a rukavice']:[]),...(!summer&&!cold?['Ľahká bunda alebo mikina']:[]),...(!summer?['Dáždnik alebo pršiplášť']:[]),...(ccs.includes('IT')||ccs.includes('GR')?['Šatka alebo oblečenie so zakrytými ramenami a kolenami (kostoly)']:[]),...(sea?['Plavky a plážový uterák','Opaľovací krém']:[]),...(sea&&ccs.some(c=>c==='HR'||c==='ME')?['Obuv do vody (ježovky)']:[])]]);
  L.push(['Hygiena a zdravie',['Kefka, pasta a deodorant','Lieky, ktoré pravidelne užívaš','Náplasti a lieky proti bolesti',...(road?[]:['Tekutiny do 100 ml v priehľadnom vrecku, ak letíš len s príručnou batožinou'])]]);
  L.push(['Na cestu',[t.dest==='rim'?'Fľaša na vodu – v Ríme sú pitné fontánky nasoni':'Fľaša na vodu','Malý batoh na výlety','Vstupenky uložené v appke',...(road?['Lekárnička, reflexná vesta a trojuholník v aute','Nabíjačka do auta']:[])]]);
@@ -1533,7 +1897,7 @@ function expConvUpd(){const el=$('#expConv'),i=$('#expA');if(!el||!i)return;cons
 $('#tripOut').addEventListener('input',e=>{const id=e.target.id;if(id==='expA'){expConvUpd();return}if(id==='fxL'||id==='fxE'){const r=RATES[e.target.dataset.cur],v=Number(String(e.target.value).replace(/\s/g,'').replace(',','.'));const o=$(id==='fxL'?'#fxE':'#fxL');if(!(v>=0)||!o)return;o.value=numF(id==='fxL'?v/r:v*r,id==='fxL'||e.target.dataset.cur!=='HUF'?2:0)}});
 $('#tripOut').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ecur){expCur=b.dataset.ecur;$('#tripOut').querySelectorAll('[data-ecur]').forEach(x=>x.setAttribute('aria-pressed',x===b));const l=$('#expAL');if(l)l.textContent=`Suma (${CSYM[expCur]})`;expConvUpd();return}
- if(b.dataset.trip2mem!==undefined){const t=curTrip();memDraft={id:'m'+Date.now(),title:destName(t.dest),cc:t.dest==='jadran'?'HR':CITIES[t.dest].cc,month:t.date.slice(0,7),text:'',photos:[],vis:'me',trip:t.id,isNew:1};memMode='edit';openMem();return}});
+ if(b.dataset.trip2mem!==undefined){const t=curTrip();memDraft={id:'m'+Date.now(),title:destName(t.dest),cc:t.dest==='jadran'?'HR':((cityObj(t.dest)||{}).cc||'SK'),month:t.date.slice(0,7),text:'',photos:[],vis:'me',trip:t.id,isNew:1};memMode='edit';openMem();return}});
 $('#tripOut').addEventListener('submit',e=>{if(e.target.id==='crewF'){e.preventDefault();const t=curTrip(),v=($('#crewIn').value||'').trim();if(!t||!v)return;if(v==='Ty'||crewOf(t).includes(v)){toast('Toto meno už v ceste je');return}t.crew=[...crewOf(t),v];saveTrips();renderTrips();setTimeout(()=>{const i=$('#crewIn');if(i)i.focus()},30);return}if(e.target.id!=='packF')return;e.preventDefault();const t=curTrip(),v=$('#packIn').value.trim();if(!v||!t)return;t.packAdd=[...(t.packAdd||[]),v];saveTrips();renderTrips();toast('Pridané do zoznamu')});
 
 /* ================= REMINDERS ================= */
@@ -1541,7 +1905,7 @@ const fmtDT=d=>`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()} o ${String
 const tripEnd=t=>{const d=tripDates(t);return d[d.length-1]};
 const DOCLAB={op:'Občiansky preukaz',pas:'Cestovný pas'};
 const fmtDY=d=>`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()}`;
-function docNeed(t){if(t.dest==='jadran')return{k:'op',eta:0};const cc=CITIES[t.dest].cc;return{k:C[cc].doc==='pas'?'pas':'op',eta:cc==='GB'?1:0}}
+function docNeed(t){if(t.dest==='jadran')return{k:'op',eta:0};const cc=(cityObj(t.dest)||{}).cc;const dd=CG(cc)||CX(cc);return{k:/^pas/.test(dd.doc)?'pas':'op',eta:cc==='GB'?1:0}}
 function docCheck(t){const n=docNeed(t),d=tripDates(t),start=d[0],end=d[d.length-1];
  const cands=(n.k==='op'?['op','pas']:['pas']).filter(k=>settings.docs[k]).map(k=>({k,ex:parseD(settings.docs[k])}));
  const good=cands.find(c=>c.ex>=end);
@@ -1608,7 +1972,7 @@ $('#sview').addEventListener('click',e=>{
  if(b.dataset.delno!==undefined){delArm=false;renderSettings();return}
  if(b.dataset.delyes!==undefined){DB.clear().then(()=>location.reload());return}
 });
-async function exportData(){const data={};Object.keys(DB.cache).forEach(k=>{try{data[k]=JSON.parse(DB.cache[k])}catch(e){}});
+async function exportData(){const data={};Object.keys(DB.cache).filter(k=>!/^(wiki|wx):/.test(k)).forEach(k=>{try{data[k]=JSON.parse(DB.cache[k])}catch(e){}});
  const json=JSON.stringify({app:'sommerie',v:1,exportovane:new Date().toISOString(),data});const fn=`sommerie-zaloha-${isoD(new Date())}.json`;let dl=null;
  try{if(window.claude&&typeof window.claude.use==='function'){toast('Pripravujem súbor…');dl=await window.claude.use('downloads')}}catch(e){dl=null}
  if(dl){try{await dl.save({filename:fn,data:json});toast('Záloha je uložená')}catch(e){toast(e&&e.code==='declined'?'Sťahovanie zrušené':'Zálohu sa nepodarilo uložiť')}return}
@@ -1632,7 +1996,7 @@ function renderMem(){const out=$('#mviewOut');
  if(memMode==='edit'){const d=memDraft;const ph=d.photos||[];
   out.innerHTML=`<form class="form" id="memF"><p class="st">${d.isNew?'Nová spomienka':'Upraviť spomienku'}</p>
   <label>Kam<input type="text" id="memT" value="${esc(d.title)}" placeholder="napr. Rím alebo Toskánsko autom" autocomplete="off" required></label>
-  <div class="half"><label>Krajina<select id="memC">${[...EU].sort((a,b)=>a.n.localeCompare(b.n,'sk')).map(c=>`<option value="${c.c}"${d.cc===c.c?' selected':''}>${esc(c.n)}</option>`).join('')}</select></label><label>Kedy<input type="month" id="memM" value="${esc(d.month)}" max="${isoD(new Date()).slice(0,7)}" required></label></div>
+  <div class="half"><label>Krajina<select id="memC">${wlist().map(c=>`<option value="${c.c}"${d.cc===c.c?' selected':''}>${esc(c.n)}</option>`).join('')}</select></label><label>Kedy<input type="month" id="memM" value="${esc(d.month)}" max="${isoD(new Date()).slice(0,7)}" required></label></div>
   <label>Ako bolo<textarea id="memX" placeholder="Čo si zažil(a), na čo nezabudneš, čo by si odporučil(a)…">${esc(d.text)}</textarea></label>
   <div class="lab">Fotky · ${ph.length} z 8<div class="phgrid">${ph.map((p,i)=>`<span class="ph"><img src="${p}" alt="Fotka ${i+1}"><button type="button" class="phx" data-memphdel="${i}" aria-label="Odstrániť fotku">×</button></span>`).join('')}${ph.length<8?`<label class="ph add">+ Fotky<input type="file" id="memPh" accept="image/*" multiple hidden></label>`:''}</div></div>
   <div class="row"><button class="btn" type="submit">Uložiť spomienku</button><button class="btn ghost" type="button" data-memcancel>Zrušiť</button></div></form>`;return}
@@ -1648,7 +2012,7 @@ function memSave(){const d=memDraft,t=($('#memT').value||'').trim(),mo=$('#memM'
  const i=memories.findIndex(x=>x.id===m.id);if(i<0)memories.push(m);else memories[i]=m;
  let msg='Spomienka uložená';
  if(!saveMem()){msg='Spomienku sa nepodarilo uložiť';}
- if(m.cc&&!visited.has(m.cc)){visited.add(m.cc);store.set('visited',[...visited]);if(wish.has(m.cc)){wish.delete(m.cc);saveWish()}refreshVisited();msg+=` · na mapu pribudla krajina ${EUC[m.cc]?EUC[m.cc].n:m.cc}`}
+ if(m.cc&&!visited.has(m.cc)){visited.add(m.cc);store.set('visited',[...visited]);if(wish.has(m.cc)){wish.delete(m.cc);saveWish()}refreshVisited();msg+=` · na mapu pribudla krajina ${cName(m.cc)}`}
  memId=m.id;memMode='view';memDraft=null;renderMem();toast(msg);if(cur==='profil')renderProfile();if(cur==='cesty')renderTrips()}
 $('#mview').addEventListener('input',e=>{if(!memDraft)return;const k={memT:'title',memM:'month',memX:'text',memC:'cc'}[e.target.id];if(k)memDraft[k]=e.target.value});
 $('#mview').addEventListener('change',e=>{if(!memDraft)return;if(e.target.id==='memC'){memDraft.cc=e.target.value;return}if(e.target.id!=='memPh')return;
@@ -1676,23 +2040,23 @@ function aboutHTML(){
  return `<div class="card"><div class="mecard"><span class="avbig">${me.photo?`<img src="${me.photo}" alt="">`:initials(me.name||'?')}</span><div><h3>${esc(me.name||'Bez mena')}</h3><p>${me.home?esc(me.home)+' · ':''}${visited.size} ${pl(visited.size,'krajina','krajiny','krajín')}</p></div></div>${me.bio?`<p class="bio">${esc(me.bio)}</p>`:''}${(me.styles||[]).length?`<div class="tags">${me.styles.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}${me.langs?`<p class="note">Jazyky: ${esc(me.langs)}</p>`:''}<div class="row"><button class="btn ghost sm" data-meedit>Upraviť profil</button></div></div>`;
 }
 function renderProfile(){
- const n=[...visited].filter(c=>EUC[c]).length,tot=EU.length,pc=Math.round(n/tot*100);
+ const n=visited.size,tot=195,pc=Math.min(100,Math.round(n/tot*100));
  const q=norm(($('#cq')&&$('#cq').value)||'');
  const myRev=mine.length+PLACES.filter(p=>p.u).length+photos.length;
  $('#profOut').innerHTML=`<div class="ttl"><h2 class="h2">${tr('Profil')}</h2><button class="ibtn" data-settings aria-label="${tr('Nastavenia')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>${aboutHTML()}
  <h3 class="sec" style="font-size:18px;margin-top:22px">${tr('Moja mapa')}</h3>
- <div class="stats"><div class="stat"><strong>${n}</strong><span>${pl(n,'krajina','krajiny','krajín')} z ${tot}</span></div><div class="stat"><strong>${pc} %</strong><span>Európy</span></div><div class="stat"><strong>${wish.size}</strong><span>chcem ísť</span></div></div>
- <div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="Podiel navštívenej Európy"><i style="width:${pc}%"></i></div>
+ <div class="stats"><div class="stat"><strong>${n}</strong><span>${pl(n,'krajina','krajiny','krajín')} z ${tot}</span></div><div class="stat"><strong>${pc} %</strong><span>sveta</span></div><div class="stat"><strong>${wish.size}</strong><span>chcem ísť</span></div></div>
+ <div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="Podiel navštíveného sveta"><i style="width:${pc}%"></i></div>
  <div class="mini" id="miniWrap"></div><div class="mlegend"><span><i style="background:var(--visit)"></i>Kde som bol(a)</span><span><i style="background:color-mix(in srgb,var(--blue) 34%,var(--land))"></i>Kam chcem ísť</span></div>
  <h3 class="sec" style="font-size:18px;margin-top:22px">Spomienky · ${memories.length}</h3><p class="note" style="margin-top:0">Tvoje cesty s fotkami a pár slovami.</p>
  <div class="memgrid"><button class="memadd" data-memnew>+ Pridať spomienku</button>${memSorted().map(m=>`<button class="mem" data-mem="${m.id}"><span class="mcov">${memCover(m)}</span><span class="mt"><b>${esc(m.title)}</b><small>${memLabel(m)} · ${memCount(m)} ${pl(memCount(m),'fotka','fotky','fotiek')}</small></span></button>`).join('')}</div>
  <h3 class="sec">${clMode==='wish'?'Kam chcem ísť':tr('Krajiny, kde si bol(a)')}</h3><div class="seg3" style="margin-bottom:10px"><button data-clmode="vis" aria-pressed="${clMode==='vis'}">Kde som bol(a)</button><button data-clmode="wish" aria-pressed="${clMode==='wish'}">Kam chcem ísť</button></div><input type="search" id="cq" placeholder="Hľadať krajinu" aria-label="Hľadať krajinu" value="">
- <div class="cl${clMode==='wish'?' wishl':''}" id="clist">${clMode==='wish'?EU.filter(c=>!visited.has(c.c)).map(c=>`<button data-wish="${c.c}" data-n="${esc(norm(c.n))}" aria-pressed="${wish.has(c.c)}">${wish.has(c.c)?'★ ':''}${esc(c.n)}</button>`).join(''):EU.map(c=>`<button data-vis="${c.c}" data-n="${esc(norm(c.n))}" aria-pressed="${visited.has(c.c)}">${visited.has(c.c)?'✓ ':''}${esc(c.n)}</button>`).join('')}</div>${clMode==='wish'?'<p class="note">Krajiny, kam sa chystáš. Na mape sú modré. Keď ju označíš ako navštívenú, presunie sa medzi navštívené.</p>':''}
+ <div class="cl${clMode==='wish'?' wishl':''}" id="clist">${clMode==='wish'?wlist().filter(c=>!visited.has(c.c)).map(c=>`<button class="${EUC[c.c]||wish.has(c.c)?'':'xtra'}" data-wish="${c.c}" data-n="${esc(norm(c.n))}" aria-pressed="${wish.has(c.c)}">${wish.has(c.c)?'★ ':''}${esc(c.n)}</button>`).join(''):wlist().map(c=>`<button class="${EUC[c.c]||visited.has(c.c)?'':'xtra'}" data-vis="${c.c}" data-n="${esc(norm(c.n))}" aria-pressed="${visited.has(c.c)}">${visited.has(c.c)?'✓ ':''}${esc(c.n)}</button>`).join('')}</div><p class="note">Zobrazená je Európa a tvoje krajiny – ostatné krajiny sveta nájdeš cez hľadanie.</p>${clMode==='wish'?'<p class="note">Krajiny, kam sa chystáš. Na mape sú modré. Keď ju označíš ako navštívenú, presunie sa medzi navštívené.</p>':''}
  <h3 class="sec" style="font-size:18px;margin-top:22px">Plánované cesty</h3><p class="note" style="margin-top:0">Plány, rozpočet a vstupenky vidíš len ty.</p><div class="plist">${trips.map(t=>{const d=tripDates(t);return `<button class="pl" data-gotrip="${t.id}"><b>${esc(destName(t.dest))}</b><span class="rt"></span><span class="tg">${fmtRange(d[0],d[d.length-1])} · ${t.tix.length} ${pl(t.tix.length,'vstupenka','vstupenky','vstupeniek')}${crewOf(t).length?' · s '+crewOf(t).join(', '):''}</span></button>`}).join('')||'<p class="note">Zatiaľ žiadne cesty.</p>'}</div>
  <p class="note">Všetko sa ukladá len v tomto zariadení. Zálohu si stiahneš v nastaveniach.</p>`;
  $('#miniWrap').appendChild(miniSvg);
- const mr=$('#miniWrap').getBoundingClientRect();if(mr.width){const b=fit(BASE,mr.width/mr.height);miniSvg.setAttribute('viewBox',`${b.x} ${b.y} ${b.w} ${b.h}`)}
- const fl=v=>$('#clist').querySelectorAll('button').forEach(b=>b.hidden=!b.dataset.n.includes(v));
+ const mr=$('#miniWrap').getBoundingClientRect();if(mr.width&&!WORLDF.length){const b=fit(BASE,mr.width/mr.height);miniSvg.setAttribute('viewBox',`${b.x} ${b.y} ${b.w} ${b.h}`)}
+ const fl=v=>{$('#clist').classList.toggle('q',!!v);$('#clist').querySelectorAll('button').forEach(b=>b.hidden=!b.dataset.n.includes(v))};
  $('#cq').addEventListener('input',e=>fl(norm(e.target.value)));
  if(q){$('#cq').value=q;fl(q)}
 }
@@ -1726,14 +2090,14 @@ document.addEventListener('click',e=>{
  if(t.dataset.sos!==undefined){const tp=curTrip();if(!tp)return;$('#sosOut').innerHTML=sosHTML(tp);$('#sosview').classList.add('on');$('#sosview .box').scrollTop=0;return}
  if(t.dataset.addoff!==undefined){setAdd(false);return}
  if(t.dataset.tab){go(t.dataset.tab);return}
- if(t.dataset.res){const[k,id]=t.dataset.res.split(':');$('#q').value='';$('#results').classList.remove('on');select({k,id},true);return}
+ if(t.dataset.res){const[k,id]=t.dataset.res.split(':');if(k==='city')regGeo(id);$('#q').value='';$('#results').classList.remove('on');select({k,id},true);return}
 });
 function toggleVisit(cc){
  visited.has(cc)?visited.delete(cc):visited.add(cc);store.set('visited',[...visited]);if(visited.has(cc)&&wish.has(cc)){wish.delete(cc);saveWish();toast('Splnené! Krajina sa presunula medzi navštívené')}refreshVisited();if(sel&&sel.k==='country'&&sel.id===cc){const st=$('#sheet').scrollTop;renderSheet();$('#sheet').scrollTop=st}
  document.querySelectorAll(`.btn[data-vis="${cc}"]`).forEach(b=>{b.setAttribute('aria-pressed',visited.has(cc));b.textContent=visited.has(cc)?'✓ Navštívená krajina':'Označiť ako navštívenú'});
  if(cur==='profil')renderProfile();
 }
-function refreshVisited(){for(const st of[paths,mpaths])for(const[cc,els]of Object.entries(st))els.forEach(el=>{el.classList.toggle('v',visited.has(cc));el.classList.toggle('w',wish.has(cc)&&!visited.has(cc))})}
+function refreshVisited(){mlPaint();for(const st of[paths,mpaths])for(const[cc,els]of Object.entries(st))els.forEach(el=>{el.classList.toggle('v',visited.has(cc));el.classList.toggle('w',wish.has(cc)&&!visited.has(cc))})}
 const TABS={mapa:'v-map',cesty:'v-trip',profil:'v-prof'};let cur='mapa';
 function go(t){
  document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));
@@ -1754,7 +2118,7 @@ let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('
 /* ================= INIT ================= */
 buildMarkers();applyI18n();applyFilter();renderSheet();updBadges();
 go((location.hash||'#mapa').slice(1));
-loadGeo();
+loadGeo();initRealMap();
 })().catch(e=>{console.error(e);setTimeout(()=>{throw e})});
 </script>
 <script>
